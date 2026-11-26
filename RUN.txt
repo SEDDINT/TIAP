@@ -1,0 +1,75 @@
+TIAP - Run the project
+
+Requirements
+- Node.js 22.9 or newer.
+- Ollama running on this computer.
+- The qwen3:4b and embeddinggemma:300m models installed in Ollama.
+
+First use
+1. Clone the TIAP repository and open Terminal inside its root folder.
+2. Install the project packages:
+   npm ci
+3. Install the local models if they are not already installed:
+   ollama pull qwen3:4b
+   ollama pull embeddinggemma:300m
+4. Build the local search index:
+   npm run index
+5. Start the application:
+   npm run dev
+6. Open http://127.0.0.1:3000 in your browser.
+
+The generated search index, model files and node_modules are not stored in Git.
+Run npm run index after cloning and whenever the knowledge files change.
+No AI API key is needed. Open Ollama before starting a review.
+
+After changing a knowledge file or the embedding model
+   npm run index
+This reads the guides and replaces data/rag-index.json.
+
+Optional settings
+Copy .env.example to .env.local if you want to change a setting.
+The defaults already work without .env.local.
+OLLAMA_BASE_URL must point to Ollama on the same computer.
+If a long decision loses context, shorten it or increase OLLAMA_NUM_CTX.
+If the answer is cut short, increase OLLAMA_NUM_PREDICT.
+Local model responses can take a few minutes on a computer with limited memory.
+
+Check the code
+   npm test
+   npm run typecheck
+   npm run build
+
+Run the production build
+   npm run build
+   npm start
+
+Format the code after editing it
+   npm run format
+
+Main files
+app/page.tsx               The input form and results screen.
+app/api/analyze/route.ts   Receives and checks a submitted decision.
+app/api/health/route.ts    Checks the index and local models.
+lib/knowledge.ts          Reads the taxonomy and divides guides into sections.
+lib/ollama.ts             Talks to the two local models.
+lib/search.ts             Searches the prepared knowledge index.
+lib/review.ts             Prepares the input, requests a review and checks it.
+lib/types.ts              Shared data definitions and response validation.
+scripts/build-index.ts   Creates the search index.
+tests/system.test.ts      Checks important behavior without needing local models.
+knowledge/biases/         The eight guides, without academic reference lists.
+knowledge/taxonomy.json  Bias names, relationships and evidence rules.
+data/rag-index.json      Generated searchable knowledge (ignored by Git).
+
+The normal review flow
+1. The screen sends a decision to /api/analyze.
+2. reviewDecision searches for five relevant knowledge sections.
+3. It includes evidence requirements for the candidate biases.
+4. Qwen3 returns a structured review.
+5. The code checks the labels and quoted evidence.
+6. The screen displays the accepted review.
+
+The bibliography, citation output, scenario dataset, evaluation runner, README
+files and old Python knowledge validator have been removed as requested.
+Historical source details and research notes are in archive/STH_REPORT.txt.
+The archive preserves earlier versions under their original project names.

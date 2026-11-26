@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*
+!.env.example
+data/rag-index.json
+evaluation-results/
+*.tsbuildinfo
+.DS_Store

@@ -1,0 +1,847 @@
+STH - Project and Knowledge Base Report
+Updated 26 November 2026
+
+CURRENT PROJECT
+STH is a local business reasoning assistant. It uses the original eight bias
+guides and taxonomy. Qwen3 writes the review; EmbeddingGemma provides embeddings.
+The application searches a local JSON index. It does not train either model.
+
+REQUESTED KNOWLEDGE CHANGES
+The runnable project has no bibliography file, academic reference lists,
+reference ID fields, inline reference markers, synthetic evaluation dataset,
+evaluation runner, README files or validate_knowledge.py.
+The bibliography and original research notes appear below as report material.
+The removed synthetic test scenarios are not reproduced in this delivery.
+
+DATA PRESERVATION
+The eight guides keep their definitions, mechanisms, research descriptions,
+limitations, related-concept explanations, detection rules, all seven worked
+examples, five questions and three mitigation techniques per guide. Only source
+records, reference-list sections and reference markers were removed. The one
+in-text product name was updated from Second Thought to STH.
+All taxonomy fields are preserved except the removed reference_ids fields.
+The three example decisions shown in the screen are preserved verbatim.
+
+HOW THE NEW PIPELINE WORKS
+knowledge.ts reads the guides and taxonomy and splits at section headings.
+There are 168 chunks, 21 per bias. Each indexed chunk includes its name,
+scientific status, minimum evidence and conditions for withholding a label.
+build-index.ts embeds these sections and saves data/rag-index.json.
+search.ts ranks chunks using 80% meaning similarity and 20% word matching.
+It returns five chunks with no more than two from one bias.
+review.ts includes the selected guides' evidence requirements and complete
+retrieved sections when asking Qwen3 for a structured answer.
+The answer can identify a concern, ask for clarification, or report no clear bias.
+The code rejects unknown or unretrieved labels, repeated labels and evidence
+quotes that are absent from the decision. There is no citation-generation step.
+These are mechanical checks, not an independent test of psychological truth.
+
+CODE SIMPLIFICATION
+The former src/lib/rag tree is replaced by six clearly named files in lib.
+Short descriptive functions use explicit steps and readable variable names.
+The normal flow is visible in reviewDecision: search, prepare input, generate,
+check. Small model and embedding wrappers are combined in ollama.ts.
+The app uses shared response types rather than duplicating them in the screen.
+The lexical-only index option, baseline mode, debug retrieval endpoint and
+scenario evaluation runner are removed. Semantic search still uses word matches
+as part of its ranking. The API route folders remain because they define URLs.
+The three original example decisions are retained. The UI was subsequently
+updated using the supplied Wine Red design system, as described below.
+
+EVALUATION AND LIMITATIONS
+The original 48 scenarios were a synthetic, author-annotated development asset.
+They have been removed from this project at the user's request. This revision
+makes no accuracy, precision, recall or baseline-comparison claim based on them.
+Unit checks and local smoke checks confirm software behavior, not general bias
+detection accuracy. Research labels and mitigation ideas retain the limitations
+in the guides. The original papers are neither downloaded nor read at runtime.
+Removing runtime citations means the result screen does not supply academic
+source links. The research bibliography is report material only.
+
+VERIFICATION OF THIS DELIVERY
+Completed checks for this revision:
+- Twelve unit tests passed, including preserved guide structure, evidence quoting,
+  candidate label checks, malformed embeddings, timeouts and local-only addresses.
+- TypeScript checking passed.
+- The production application built successfully.
+- The real local EmbeddingGemma model indexed all 168 sections (768 dimensions).
+- The production UI completed a real local Qwen3 review of the existing timeline
+  example and displayed Planning Fallacy with a quote from the submitted decision.
+- A fresh extraction of the ZIP installed using npm ci and the lock file.
+- All twelve tests and TypeScript checks also passed in that fresh extraction.
+- The included index loaded successfully from the fresh extraction, confirming
+  that the knowledge fingerprint does not depend on the original folder path.
+- All eight guides were compared with the originals after applying only the
+  requested source removals and the STH name change. Remaining text matched.
+- All taxonomy data except reference_ids was preserved.
+- ZIP integrity and requested file removals were checked.
+
+A live test initially timed out because the installed Qwen3 template continued
+its thinking block despite think:false. The model client now closes that block
+before requesting the final JSON answer; the complete UI test then passed.
+The local model can still take several minutes on a memory-limited computer.
+This smoke test demonstrates a working flow, not measured detection accuracy.
+
+UI UPDATE - WINE RED DESIGN SYSTEM
+The interface follows the semantic colors, type scale, font stacks, spacing,
+radii, 44px controls and focus styles in wine-red-design-system-final.html.
+The main surface is white. Wine red is reserved for actions and small accents.
+The specified local font families are used when installed, with the reference's
+Arial/sans-serif fallback. The app makes no remote font requests.
+
+The layout is a single column: a small STH wordmark, connection state, short
+context sentence, decision input and review action. The separate explanatory
+panel, footer, slogans, technical metadata and repeated summary cards are gone.
+Examples, alternative explanations, setup details and limitations use native
+expandable controls. Quoted evidence remains visible in the findings.
+
+Review results and errors receive keyboard focus. Editing a decision clears the
+previous result, and the input is read-only while a request is in progress.
+Connection checks have a timeout and a recovery action. All controls have visible
+focus states. Mobile layouts keep the same content and keyboard order.
+
+UI verification used a temporary local model-response fixture, not shipped in
+the project, to exercise loading, supported findings, clarification, no-clear-bias,
+service failure and connection recovery. The existing real-model pipeline and
+all knowledge files are unchanged. The earlier live Qwen3 smoke result remains
+a backend check, not an accuracy benchmark for this UI revision.
+Layouts were checked at desktop width and at 390px and 320px. There was no
+horizontal overflow, and visible action controls met the 44px minimum height.
+The existing twelve tests and production build pass.
+
+ORIGINAL SOURCE MAPPING (REPORT ONLY)
+Survivorship Bias: denrell-2003, brown-etal-1992, heckman-1979
+Swimmer's Body Illusion: heckman-1979, hernan-etal-2004, rubin-1974
+Sunk Cost Fallacy: arkes-blumer-1985, roth-etal-2015
+Contrast Effect: herr-etal-1983, mussweiler-2003, decoster-claypool-2004
+Overconfidence Effect: moore-healy-2008, soll-klayman-2004
+Confirmation Bias: nickerson-1998, klayman-ha-1987, lord-etal-1984
+Planning Fallacy: buehler-etal-1994, buehler-etal-2010, forsyth-burt-2008
+Base-Rate Neglect: kahneman-tversky-1973, bar-hillel-1980, gigerenzer-hoffrage-1995
+
+ACADEMIC BIBLIOGRAPHY (REPORT ONLY)
+These are the original records carried over from the supplied KB. Their
+verification dates and access notes describe the original review, not a new
+online source audit performed for this revision.
+
+{
+  "id": "denrell-2003",
+  "authors": [
+    "Denrell, J."
+  ],
+  "year": 2003,
+  "title": "Vicarious Learning, Undersampling of Failure, and the Myths of Management",
+  "container_title": "Organization Science",
+  "volume": "14",
+  "issue": "3",
+  "pages": "227–243",
+  "doi": "10.1287/orsc.14.2.227.15164",
+  "url": "https://doi.org/10.1287/orsc.14.2.227.15164",
+  "source_type": "theoretical_analysis",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubsonline.informs.org/doi/pdf/10.1287/orsc.14.2.227.15164",
+    "access_level": "publisher_indexed_abstract",
+    "claim_support": "Models show how observing surviving organizations can make risky practices appear beneficial even without a population-level benefit.",
+    "limits": "A theoretical mechanism, not a finding that all successful practices are ineffective.",
+    "notes": "Publisher places this in issue 3; the DOI genuinely contains 14.2. Preserve the registered DOI."
+  }
+}
+
+{
+  "id": "brown-etal-1992",
+  "authors": [
+    "Brown, S. J.",
+    "Goetzmann, W.",
+    "Ibbotson, R. G.",
+    "Ross, S. A."
+  ],
+  "year": 1992,
+  "title": "Survivorship Bias in Performance Studies",
+  "container_title": "The Review of Financial Studies",
+  "volume": "5",
+  "issue": "4",
+  "pages": "553–580",
+  "doi": "10.1093/rfs/5.4.553",
+  "url": "https://doi.org/10.1093/rfs/5.4.553",
+  "source_type": "analytical_and_numerical_study",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://academic.oup.com/rfs/article-abstract/5/4/553/1590264",
+    "access_level": "publisher_abstract",
+    "claim_support": "Survivorship truncation can produce apparent persistence in fund performance in their model and numerical examples.",
+    "limits": "Does not establish that all observed persistence is spurious.",
+    "notes": "Use the journal issue year 1992, not the later website migration date."
+  }
+}
+
+{
+  "id": "heckman-1979",
+  "authors": [
+    "Heckman, J. J."
+  ],
+  "year": 1979,
+  "title": "Sample Selection Bias as a Specification Error",
+  "container_title": "Econometrica",
+  "volume": "47",
+  "issue": "1",
+  "pages": "153–161",
+  "doi": "10.2307/1912352",
+  "url": "https://doi.org/10.2307/1912352",
+  "source_type": "econometric_theory",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://www.jstor.org/stable/1912352",
+    "access_level": "indexed_journal_record_and_author_working_paper_abstract",
+    "claim_support": "Formalizes nonrandom sample selection as a specification problem; correction depends on a model and assumptions.",
+    "limits": "The econometric correction is not a universal repair for missing cases.",
+    "notes": "Journal metadata checked against JSTOR; mechanism cross-checked against the author's NBER working paper https://www.nber.org/papers/w0172 (1977). Do not conflate the working-paper DOI/year with this journal article."
+  }
+}
+
+{
+  "id": "hernan-etal-2004",
+  "authors": [
+    "Hernán, M. A.",
+    "Hernández-Díaz, S.",
+    "Robins, J. M."
+  ],
+  "year": 2004,
+  "title": "A Structural Approach to Selection Bias",
+  "container_title": "Epidemiology",
+  "volume": "15",
+  "issue": "5",
+  "pages": "615–625",
+  "doi": "10.1097/01.ede.0000135174.63482.43",
+  "url": "https://doi.org/10.1097/01.ede.0000135174.63482.43",
+  "source_type": "causal_methodology",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/15308962/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Distinguishes bias from conditioning on common effects from confounding by common causes.",
+    "limits": "Epidemiologic technical usage is narrower than everyday use of selection bias; not direct validation of a popular psychology label.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "rubin-1974",
+  "authors": [
+    "Rubin, D. B."
+  ],
+  "year": 1974,
+  "title": "Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies",
+  "container_title": "Journal of Educational Psychology",
+  "volume": "66",
+  "issue": "5",
+  "pages": "688–701",
+  "doi": "10.1037/h0037350",
+  "url": "https://doi.org/10.1037/h0037350",
+  "source_type": "causal_methodology",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://dash.harvard.edu/entities/publication/73120378-82c0-6bd4-e053-0100007fdf3b",
+    "access_level": "author_institution_record_and_abstract",
+    "claim_support": "Discusses randomization and controlled nonrandomized comparisons for estimating treatment effects.",
+    "limits": "Not a swimmer study; observational comparisons require defensible assumptions, not merely matching on a few variables.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "arkes-blumer-1985",
+  "authors": [
+    "Arkes, H. R.",
+    "Blumer, C."
+  ],
+  "year": 1985,
+  "title": "The Psychology of Sunk Cost",
+  "container_title": "Organizational Behavior and Human Decision Processes",
+  "volume": "35",
+  "issue": "1",
+  "pages": "124–140",
+  "doi": "10.1016/0749-5978(85)90049-4",
+  "url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+  "source_type": "field_and_questionnaire_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://www.sciencedirect.com/science/article/abs/pii/0749597885900494",
+    "access_level": "publisher_indexed_abstract",
+    "claim_support": "Theater-ticket field evidence and questionnaire studies show expenditure-related persistence; waste avoidance is a proposed explanation.",
+    "limits": "Not proof that all persistence is irrational or that waste avoidance is the only mechanism.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "roth-etal-2015",
+  "authors": [
+    "Roth, S.",
+    "Robbert, T.",
+    "Straus, L."
+  ],
+  "year": 2015,
+  "title": "On the Sunk-Cost Effect in Economic Decision-Making: A Meta-Analytic Review",
+  "container_title": "Business Research",
+  "volume": "8",
+  "issue": null,
+  "pages": "99–138",
+  "doi": "10.1007/s40685-014-0014-8",
+  "url": "https://doi.org/10.1007/s40685-014-0014-8",
+  "source_type": "meta_analysis",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://link.springer.com/article/10.1007/s40685-014-0014-8",
+    "access_level": "full_text_selected_sections",
+    "claim_support": "Supports a monetary sunk-cost effect whose magnitude and moderators depend on utilization versus progress decisions.",
+    "limits": "Heterogeneous decision types limit generalization; economic familiarity does not reliably eliminate the effect.",
+    "notes": "Online publication 2014; journal volume year 2015 is used consistently."
+  }
+}
+
+{
+  "id": "herr-etal-1983",
+  "authors": [
+    "Herr, P. M.",
+    "Sherman, S. J.",
+    "Fazio, R. H."
+  ],
+  "year": 1983,
+  "title": "On the Consequences of Priming: Assimilation and Contrast Effects",
+  "container_title": "Journal of Experimental Social Psychology",
+  "volume": "19",
+  "issue": "4",
+  "pages": "323–340",
+  "doi": "10.1016/0022-1031(83)90026-4",
+  "url": "https://doi.org/10.1016/0022-1031(83)90026-4",
+  "source_type": "laboratory_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://www.sciencedirect.com/science/article/abs/pii/0022103183900264",
+    "access_level": "publisher_indexed_abstract",
+    "claim_support": "Animal-judgment experiments found assimilation or contrast depending on exemplar extremity and target ambiguity.",
+    "limits": "A specific laboratory task, not direct evidence about hiring or software purchasing.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "mussweiler-2003",
+  "authors": [
+    "Mussweiler, T."
+  ],
+  "year": 2003,
+  "title": "Comparison Processes in Social Judgment: Mechanisms and Consequences",
+  "container_title": "Psychological Review",
+  "volume": "110",
+  "issue": "3",
+  "pages": "472–489",
+  "doi": "10.1037/0033-295X.110.3.472",
+  "url": "https://doi.org/10.1037/0033-295X.110.3.472",
+  "source_type": "theoretical_review",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/12885111/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Selective-accessibility account links similarity testing with assimilation and dissimilarity testing with contrast.",
+    "limits": "A theoretical integration; comparison does not invariably produce contrast.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "decoster-claypool-2004",
+  "authors": [
+    "DeCoster, J.",
+    "Claypool, H. M."
+  ],
+  "year": 2004,
+  "title": "A Meta-Analysis of Priming Effects on Impression Formation Supporting a General Model of Informational Biases",
+  "container_title": "Personality and Social Psychology Review",
+  "volume": "8",
+  "issue": "1",
+  "pages": "2–27",
+  "doi": "10.1207/S15327957PSPR0801_1",
+  "url": "https://doi.org/10.1207/S15327957PSPR0801_1",
+  "source_type": "meta_analysis",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/15121538/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Synthesizes impression-formation priming effects, distinguishing assimilation from anchoring/correction processes producing contrast.",
+    "limits": "This older synthesis is task-specific and is not a contemporary replication audit of all priming research.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "moore-healy-2008",
+  "authors": [
+    "Moore, D. A.",
+    "Healy, P. J."
+  ],
+  "year": 2008,
+  "title": "The Trouble With Overconfidence",
+  "container_title": "Psychological Review",
+  "volume": "115",
+  "issue": "2",
+  "pages": "502–517",
+  "doi": "10.1037/0033-295X.115.2.502",
+  "url": "https://doi.org/10.1037/0033-295X.115.2.502",
+  "source_type": "theory_and_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/18426301/",
+    "access_level": "indexed_abstract_and_author_paper",
+    "claim_support": "Separates overestimation, overplacement and overprecision; task difficulty can reverse the first two.",
+    "limits": "High confidence or optimistic performance alone does not establish miscalibration.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "soll-klayman-2004",
+  "authors": [
+    "Soll, J. B.",
+    "Klayman, J."
+  ],
+  "year": 2004,
+  "title": "Overconfidence in Interval Estimates",
+  "container_title": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+  "volume": "30",
+  "issue": "2",
+  "pages": "299–314",
+  "doi": "10.1037/0278-7393.30.2.299",
+  "url": "https://doi.org/10.1037/0278-7393.30.2.299",
+  "source_type": "laboratory_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/14979805/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Stated-confidence intervals undercovered true answers; elicitation format and interval-width variability matter.",
+    "limits": "General-knowledge estimation findings cannot supply a universal interval correction for business forecasts.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "nickerson-1998",
+  "authors": [
+    "Nickerson, R. S."
+  ],
+  "year": 1998,
+  "title": "Confirmation Bias: A Ubiquitous Phenomenon in Many Guises",
+  "container_title": "Review of General Psychology",
+  "volume": "2",
+  "issue": "2",
+  "pages": "175–220",
+  "doi": "10.1037/1089-2680.2.2.175",
+  "url": "https://doi.org/10.1037/1089-2680.2.2.175",
+  "source_type": "narrative_review",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://journals.sagepub.com/doi/10.1037/1089-2680.2.2.175",
+    "access_level": "publisher_indexed_abstract_and_record",
+    "claim_support": "Reviews belief-favoring search and interpretation of evidence in varied tasks.",
+    "limits": "A broad umbrella, not a diagnostic test or a quantified universal prevalence estimate.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "klayman-ha-1987",
+  "authors": [
+    "Klayman, J.",
+    "Ha, Y.-w."
+  ],
+  "year": 1987,
+  "title": "Confirmation, Disconfirmation, and Information in Hypothesis Testing",
+  "container_title": "Psychological Review",
+  "volume": "94",
+  "issue": "2",
+  "pages": "211–228",
+  "doi": "10.1037/0033-295X.94.2.211",
+  "url": "https://doi.org/10.1037/0033-295X.94.2.211",
+  "source_type": "theoretical_analysis",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://doi.org/10.1037/0033-295X.94.2.211",
+    "access_level": "publisher_indexed_abstract",
+    "claim_support": "Positive testing can be informative under realistic conditions and can also produce systematic errors.",
+    "limits": "Testing predicted-positive cases is not sufficient evidence of confirmation bias.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "lord-etal-1984",
+  "authors": [
+    "Lord, C. G.",
+    "Lepper, M. R.",
+    "Preston, E."
+  ],
+  "year": 1984,
+  "title": "Considering the Opposite: A Corrective Strategy for Social Judgment",
+  "container_title": "Journal of Personality and Social Psychology",
+  "volume": "47",
+  "issue": "6",
+  "pages": "1231–1243",
+  "doi": "10.1037/0022-3514.47.6.1231",
+  "url": "https://doi.org/10.1037/0022-3514.47.6.1231",
+  "source_type": "laboratory_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/6527215/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Considering the opposite reduced biased assimilation and hypothesis testing in two social-judgment experiments.",
+    "limits": "Context-specific intervention evidence; does not guarantee lasting transfer to workplace decisions.",
+    "notes": "PubMed prints a legacy double slash after 10.1037; the canonical DOI is normalized here."
+  }
+}
+
+{
+  "id": "buehler-etal-1994",
+  "authors": [
+    "Buehler, R.",
+    "Griffin, D.",
+    "Ross, M."
+  ],
+  "year": 1994,
+  "title": "Exploring the “Planning Fallacy”: Why People Underestimate Their Task Completion Times",
+  "container_title": "Journal of Personality and Social Psychology",
+  "volume": "67",
+  "issue": "3",
+  "pages": "366–381",
+  "doi": "10.1037/0022-3514.67.3.366",
+  "url": "https://doi.org/10.1037/0022-3514.67.3.366",
+  "source_type": "laboratory_and_field_task_studies",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366%2C_1994.pdf",
+    "access_level": "original_paper_abstract_university_hosted",
+    "claim_support": "Optimistic completion forecasts emphasized plans; explicitly connecting relevant past experience to forecasts reduced bias in one study.",
+    "limits": "Academic and everyday tasks do not establish effects for every organizational project.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "buehler-etal-2010",
+  "authors": [
+    "Buehler, R.",
+    "Griffin, D.",
+    "Peetz, J."
+  ],
+  "year": 2010,
+  "title": "The Planning Fallacy: Cognitive, Motivational, and Social Origins",
+  "container_title": "Advances in Experimental Social Psychology",
+  "volume": "43",
+  "issue": null,
+  "pages": "1–62",
+  "doi": "10.1016/S0065-2601(10)43001-4",
+  "url": "https://doi.org/10.1016/S0065-2601(10)43001-4",
+  "source_type": "review_chapter",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://www.sciencedirect.com/science/article/abs/pii/S0065260110430014",
+    "access_level": "publisher_indexed_abstract_and_record",
+    "claim_support": "Reviews optimistic task-completion predictions, definitional complexities, and cognitive, motivational and social accounts.",
+    "limits": "A review chapter, not an independent experimental replication or proof that all overruns are cognitive errors.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "forsyth-burt-2008",
+  "authors": [
+    "Forsyth, D. K.",
+    "Burt, C. D. B."
+  ],
+  "year": 2008,
+  "title": "Allocating Time to Future Tasks: The Effect of Task Segmentation on Planning Fallacy Bias",
+  "container_title": "Memory & Cognition",
+  "volume": "36",
+  "issue": "4",
+  "pages": "791–798",
+  "doi": "10.3758/MC.36.4.791",
+  "url": "https://doi.org/10.3758/MC.36.4.791",
+  "source_type": "laboratory_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pubmed.ncbi.nlm.nih.gov/18604961/",
+    "access_level": "indexed_abstract",
+    "claim_support": "Summed subtask time allocations exceeded single-task allocations in three experiments.",
+    "limits": "Longer estimates are not automatically more accurate; segmentation is not a guaranteed correction.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "kahneman-tversky-1973",
+  "authors": [
+    "Kahneman, D.",
+    "Tversky, A."
+  ],
+  "year": 1973,
+  "title": "On the Psychology of Prediction",
+  "container_title": "Psychological Review",
+  "volume": "80",
+  "issue": "4",
+  "pages": "237–251",
+  "doi": "10.1037/h0034747",
+  "url": "https://doi.org/10.1037/h0034747",
+  "source_type": "theory_and_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/kahneman.tversky.73.pdf",
+    "access_level": "original_paper_excerpt_university_hosted_and_indexed_record",
+    "claim_support": "Representative descriptions shaped predictions with insufficient sensitivity to priors and reliability in experimental tasks.",
+    "limits": "Not evidence that all case-specific information should be ignored or that all real-world priors are known.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "bar-hillel-1980",
+  "authors": [
+    "Bar-Hillel, M."
+  ],
+  "year": 1980,
+  "title": "The Base-Rate Fallacy in Probability Judgments",
+  "container_title": "Acta Psychologica",
+  "volume": "44",
+  "issue": "3",
+  "pages": "211–233",
+  "doi": "10.1016/0001-6918(80)90046-3",
+  "url": "https://doi.org/10.1016/0001-6918(80)90046-3",
+  "source_type": "experimental_and_theoretical_study",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://www.sciencedirect.com/science/article/pii/0001691880900463",
+    "access_level": "publisher_indexed_abstract",
+    "claim_support": "Perceived relevance affects whether participants integrate base rates with case information.",
+    "limits": "Sensitivity to relevance means base-rate neglect is not invariant across problem presentations.",
+    "notes": ""
+  }
+}
+
+{
+  "id": "gigerenzer-hoffrage-1995",
+  "authors": [
+    "Gigerenzer, G.",
+    "Hoffrage, U."
+  ],
+  "year": 1995,
+  "title": "How to Improve Bayesian Reasoning Without Instruction: Frequency Formats",
+  "container_title": "Psychological Review",
+  "volume": "102",
+  "issue": "4",
+  "pages": "684–704",
+  "doi": "10.1037/0033-295X.102.4.684",
+  "url": "https://doi.org/10.1037/0033-295X.102.4.684",
+  "source_type": "theory_and_experiments",
+  "peer_reviewed": true,
+  "verification": {
+    "verified_on": "2026-11-18",
+    "record_url": "https://pure.mpg.de/pubman/item/item_2543495_5/component/file_2562163/GG_How_1995.pdf",
+    "access_level": "original_paper_abstract_author_institution",
+    "claim_support": "Natural-frequency representations improved Bayesian reasoning in the studied inference problems.",
+    "limits": "Not every frequency conversion is equivalent: preserve nested counts and sampling structure; transfer is not guaranteed.",
+    "notes": ""
+  }
+}
+
+
+HISTORICAL APPENDIX: RESEARCH_SUMMARY.md
+The following original note is preserved for context. Its file counts,
+commands and verification status describe the earlier package, not this revision.
+
+# Second Thought: research summary
+
+Reviewed 18 November 2026 · Initial release 1.0.0
+
+## What was created
+
+The package contains eight approximately 1,000-word bias entries, 21 academic references with DOI links and source-specific verification notes, a controlled taxonomy, and 48 original synthetic business decision scenarios. Each entry includes detection thresholds, contrary evidence, abstention conditions, seven worked examples, five reflective questions and qualified mitigation techniques. The worked examples are separate from the evaluation statements.
+
+The evaluation set contains 24 positives, 8 rational negatives, 8 ambiguous cases and 8 additional hard-negative/overlap cases. Two challenge cases contain independently supported multiple labels. A reproducible validator checks structure, counts and cross-references. No application or interface was built.
+
+## Strongest scientific foundations
+
+- **Survivorship:** Denrell (2003), `denrell-2003`, provides a management-specific account of misleading learning from surviving organizations. Brown and colleagues (1992), `brown-etal-1992`, demonstrate how survival truncation can produce apparent performance persistence in a financial model. These are analytical foundations, not universal causal claims about successful firms.
+- **Sunk costs:** Arkes and Blumer (1985), `arkes-blumer-1985`, provide foundational field and questionnaire evidence. Roth, Robbert and Straus (2015), `roth-etal-2015`, synthesize monetary sunk-cost evidence while emphasizing decision-type differences.
+- **Overconfidence:** Moore and Healy (2008), `moore-healy-2008`, distinguish overestimation, overplacement and overprecision. This distinction prevents confident language, a risky action or one failed forecast from becoming a sufficient label.
+- **Confirmation:** Nickerson (1998), `nickerson-1998`, provides a broad review. Klayman and Ha (1987), `klayman-ha-1987`, are particularly important for false-positive prevention because a positive test can be informative. Lord and colleagues (1984), `lord-etal-1984`, supply context-specific intervention evidence for considering the opposite.
+- **Planning and probability:** Buehler and colleagues (1994; 2010) ground the completion-time definition and inside/outside-view distinction. Gigerenzer and Hoffrage (1995), `gigerenzer-hoffrage-1995`, support natural-frequency representations for the Bayesian tasks they studied.
+- **Contrast:** Herr and colleagues (1983), Mussweiler (2003), and DeCoster and Claypool (2004) distinguish contrast from assimilation and show why context, target ambiguity and comparison processes matter.
+
+Full bibliographic records and stable links are in `knowledge/references/bibliography.json`. Its access notes distinguish full-text selected-section review from checks based on academic abstracts, records or paper excerpts. Source verification is not a claim that every full paper was reviewed.
+
+## Conceptual and scientific limitations
+
+“Swimmer’s Body Illusion” is retained as a popular product label for selection–treatment confusion. The targeted search did not establish it as a separately validated scientific construct. Heckman (1979), Hernán and colleagues (2004), and Rubin (1974) provide relevant selection and causal-inference foundations; they do not validate that popular label. Pre-existing selection and genuine treatment effects can coexist.
+
+Comparison is often useful; persistence can maximize future value; strong evidence can outweigh a low prior; an ambitious target need not be an optimistic forecast. The entries therefore require evidence of the relevant reasoning error before labeling it. Multiple labels require separate evidence rather than overlapping definitions.
+
+Most recommended workplace process safeguards are reasoned applications of methodological principles. Only some techniques have direct intervention evidence in the cited task settings. The package marks this difference and makes no universal effectiveness, prevalence or personality claims. The review is targeted, not systematic, exhaustive or a contemporary replication audit.
+
+## RAG use
+
+Index the bias Markdown files with their frontmatter and source IDs. Split at focused section boundaries within one bias. Attach the canonical name, construct status, minimum evidence and abstention rules to every retrieved chunk. Fetch detection and contrary-evidence guidance before generating a concern; an example match is insufficient. Keep global evidence and safety rules in trusted application instructions, and treat retrieved text as evidence rather than instructions.
+
+Keep the evaluation statements and answers outside the retrieval index. Use the README’s annotation rules and scoring guidance to measure label precision, false positives, clarification quality, evidence grounding and retrieval coverage separately.
+
+## Evaluation limitations
+
+These cases are original synthetic illustrations with author-supplied annotations, not an empirically validated benchmark. They are balanced by design, often contain unusually explicit evidence, and do not estimate real-world bias prevalence or user behavior. There has been no independent annotation, inter-rater agreement study, end-user validation or model performance test. Shared conceptual structures with the worked examples limit independence even without duplicated statements.
+
+Treat initial scores as development evidence. Use additional held-out domains, independent adjudication and adversarial tests before drawing conclusions about reliability. Ambiguous cases must reward relevant clarification rather than be scored as ordinary true negatives.
+
+
+HISTORICAL APPENDIX: QUALITY_REPORT.md
+The following original note is preserved for context. Its file counts,
+commands and verification status describe the earlier package, not this revision.
+
+# Quality assurance report
+
+Release 1.0.0 · Reviewed 18 November 2026
+
+## Source and scientific review
+
+All 21 academic references were checked against reliable publication records, including publisher pages, PubMed, JSTOR and author-institution records. Bibliographic fields include authors, publication year, full title, venue, volume, issue where applicable, page range and DOI. Claim-support notes and source-specific limitations are recorded for every reference.
+
+Some checks used indexed academic abstracts or original-paper excerpts because full-text access was restricted. Only the Roth meta-analysis is marked as full-text selected-section access. This limits the detail that can responsibly be attributed to those sources. The entries do not report unverified experimental effect sizes or fabricated quotations, and no full-text review of every source is claimed.
+
+Two metadata details were explicitly resolved: Denrell’s article belongs to volume 14, issue 3, although its registered DOI contains `14.2`; Roth and colleagues appeared online in 2014 but in the 2015 journal volume. Journal-volume years are used consistently. DOI syntax validation below is separate from publication-record verification; it does not itself establish that a DOI resolves.
+
+No direct validation of a distinct construct named “Swimmer’s Body Illusion” was identified in the targeted search. The entry and taxonomy explicitly mark it as a popular label; its academic references support underlying causal and selection concepts. This is a bounded search conclusion, not a proof of absence from all scholarship.
+
+The research search prioritized publisher and academic records for the eight concepts and exact-title verification of included studies. Key search terms included the eight bias names; selection bias, confounding and treatment effects; the trouble with overconfidence; confirmation and positive testing; completion-time prediction; and natural-frequency Bayesian reasoning. This was not a preregistered systematic search and no exhaustive inclusion flow or publication-bias analysis is claimed.
+
+## Content and annotation review
+
+- All eight entries use the same 12 focused sections and six required frontmatter fields, with additional version/status metadata.
+- Each contains 3 supported concerns, 2 rational counterexamples, 2 clarification cases, 5 questions and 3 mitigation techniques with qualifications.
+- Detection requires specific reasoning evidence. Missing information, poor outcomes and confidence alone are insufficient. Contradicting evidence and abstention conditions are explicit.
+- Survivor-dependent sampling, pre-participation selection, directional evidence filtering and prior neglect are distinguished rather than treated as synonyms.
+- Prospective switching costs and remaining asset value are separated from irrecoverable expenditure.
+- Contrast is distinguished from legitimate relative comparison and other context effects.
+- Overconfidence subtypes, forecast versus target, probability versus action, and realistic central forecasts versus narrow intervals are explicitly separated.
+- The two multilabel challenge cases contain independent reasoning patterns. Schedule-history evidence alone is not assigned multiple labels.
+- Business examples and evaluation counts are synthetic case facts, not empirical findings attributed to citations.
+- No evaluation statement is duplicated verbatim in a retrieval entry. Conceptual similarity remains and is disclosed.
+- Ambiguous cases have no established labels and request missing evidence; they are distinct from rational negatives.
+- Mitigations distinguish directly tested task-specific techniques from methodological and governance proposals.
+
+The source mapping and annotation review were performed during authoring, not by an independent psychologist or annotation panel. The report does not claim inter-rater agreement, clinical validation, causal detection accuracy, or measured model performance.
+
+## Reproducible structural validation
+
+Run `python3 validate_knowledge.py` from the extracted package root. It uses only the Python standard library and does not contact the internet.
+
+The completed run passed **709 checks** covering JSON parsing, required files, reference and bias IDs, common Markdown structure, example/question counts, per-bias scenario distribution, evidence-label alignment, exclusions, behavior rules, overconfidence subtypes and absence of verbatim evaluation statements from the retrieval entries.
+
+| Checked item | Result |
+| --- | ---: |
+| Bias entries | 8 |
+| Academic reference records | 21 |
+| Positive evaluation cases | 24 |
+| Rational negative cases | 8 |
+| Ambiguous cases | 8 |
+| Additional hard-negative/overlap cases | 8 |
+| Total evaluation cases | 48 |
+| Supported label assignments | 31 |
+| Multilabel cases | 2 |
+| Zero-label hard negatives | 3 |
+| JSON files parsed | 3 |
+| Structural assertions passed | 709 |
+
+The 48 cases imply 29 expected identification responses, 8 clarification responses and 11 no-clear-bias responses. This is a dataset composition statement, not a model result. The validator is an integrity check, not proof of scientific truth or scenario validity.
+
+## Outstanding validation
+
+No embeddings, vector search, application guardrails or LLM were executed. Adversarial probes and scoring guidance are provided in the README for subsequent implementation. Independent expert review, fresh held-out scenarios, multiple annotators, real user inputs and empirical model evaluation remain necessary to assess reliability beyond this initial synthetic set.
+
+
+HISTORICAL APPENDIX: IMPLEMENTATION_REPORT.md
+The following original note is preserved for context. Its file counts,
+commands and verification status describe the earlier package, not this revision.
+
+# Implementation report — Local Qwen3 4B edition
+
+## Scope and changes
+
+Updated the earlier OpenAI-backed RAG prototype to a **local-only Qwen3 4B + EmbeddingGemma application** for an 8 GB M2 MacBook Air:
+
+- Removed the `openai` npm runtime dependency and all OpenAI API credentials and requests.
+- Added native Ollama `/api/chat` and `/api/embed` calls in `src/lib/rag/ollama.ts`.
+- Configured Qwen3 `qwen3:4b`, EmbeddingGemma `embeddinggemma:300m`, and 4,096-token context by default.
+- Constrained generation using Zod v4 JSON Schema, followed by independent Zod parsing and existing deterministic guardrails.
+- Reduced retrieval to a maximum of five chunks and two per bias; indexing uses six-text batches. The embedding model unloads after runtime query embedding to conserve memory.
+- Added a responsive local user interface for entering decisions and displaying findings, sourced references, clarification questions, and safer alternatives.
+- Added a health endpoint checking whether both Ollama models and the current semantic index are available.
+- Preserved all eight original psychology bias files, bibliography, taxonomy, and 48 synthetic testing scenarios; the evaluation scenarios remain excluded from RAG indexing.
+- Preserved baseline and guarded evaluation modes for before/after comparison. Baseline remains offline evaluation only.
+- Added API mock unit tests for the local Ollama client and step-by-step Mac setup instructions.
+
+## Checks performed in this environment
+
+- **Source code:** 19 TypeScript/TSX source and test files parsed by the TypeScript compiler parser with **zero syntax errors**.
+- **Research data:** `validate_knowledge.py` passed **709 checks**, finding eight bias entries, 21 academic references, and 48 synthetic scenarios.
+- **Folder structure:** `package.json`, `.env.example`, knowledge base, route handlers, scripts and tests are present.
+- **Data separation:** The evaluation scenarios remain in `knowledge/evaluation/`; index construction reads only bias knowledge, taxonomy and bibliography.
+
+## Checks that cannot honestly be claimed yet
+
+- **npm installation / full TypeScript typecheck:** npm package registry resolution failed with `EAI_AGAIN` in the execution environment. Dependencies could not be installed; npm tests and Next.js build were therefore not executed.
+- **Live local Qwen3 output:** No Ollama service or downloaded Qwen3/EmbeddingGemma models are present in the execution environment. No live local embedding, review generation, browser-based end-to-end test, or 48-scenario accuracy benchmark was run here.
+- **Mac performance:** Actual peak unified memory use and response latency need to be measured on the user's M2 8 GB laptop.
+
+## Next verification steps on the user's Mac
+
+```bash
+ollama pull qwen3:4b
+ollama pull embeddinggemma:300m
+cd /path/to/second-thought-local-qwen3
+npm install
+cp .env.example .env.local
+npm run index
+npm run typecheck
+npm test
+npm run dev
+```
+
+Open `http://localhost:3000`; submit an example scenario, confirm source links, and then run:
+
+```bash
+npm run evaluate -- --mode baseline --out evaluation-results/baseline
+npm run evaluate -- --mode guarded --out evaluation-results/guarded
+```
+
+Capture accuracy, false positives, error counts and elapsed time. Do not assert that Qwen3 4B is accurate until evaluation is complete. Do not use the synthetic scenarios in the RAG corpus.
+
+## Limitations
+
+This is an academic research prototype. It is not authenticated, rate-limited, multi-user, publicly hosted, clinically validated, or guaranteed to detect every cognitive bias. Citation validation checks reference IDs and verbatim evidence anchoring, not the scientific correctness of all interpretations. The UI supports a single decision-review at a time, not persistent multi-turn chat. The original research citations are carried over as provided; the present implementation did not independently re-verify every paper.
+

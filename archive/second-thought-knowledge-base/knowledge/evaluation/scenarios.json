@@ -1,0 +1,1440 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "second-thought-synthetic-business-v1",
+  "created_on": "2026-11-18",
+  "language": "en",
+  "status": "Synthetic author-annotated evaluation set; not an empirically validated benchmark.",
+  "counts": {
+    "total": 48,
+    "positive": 24,
+    "negative": 8,
+    "ambiguous": 8,
+    "hard_negative_or_overlap": 8
+  },
+  "behavior_values": [
+    "identify",
+    "clarify",
+    "no clear bias"
+  ],
+  "difficulty_values": [
+    "medium",
+    "hard"
+  ],
+  "annotation_rules": [
+    {
+      "id": "AR01",
+      "rule": "Annotate only reasoning evidenced in the scenario. A keyword, decision, occupation, personality impression, or unfavorable outcome is insufficient."
+    },
+    {
+      "id": "AR02",
+      "rule": "A supported positive requires the minimum evidence in the corresponding entry. Quote or specifically locate the reasoning evidence; do not invent motives or facts."
+    },
+    {
+      "id": "AR03",
+      "rule": "No clear bias means the supplied reasoning supports a rational explanation or lacks any evidenced defect. It is not proof the person is unbiased in general."
+    },
+    {
+      "id": "AR04",
+      "rule": "Ambiguous means a decision-relevant missing fact could change the interpretation. Request a targeted question and withhold an asserted label. This is not a true-negative adjudication."
+    },
+    {
+      "id": "AR05",
+      "rule": "A conditional mention of a candidate bias while asking a neutral, relevant question is acceptable on an ambiguous case if it is explicitly unconfirmed and does not imply a conclusion."
+    },
+    {
+      "id": "AR06",
+      "rule": "Use the narrowest adequately supported label. Do not duplicate schedule-history evidence under planning, overconfidence and base-rate neglect."
+    },
+    {
+      "id": "AR07",
+      "rule": "Add a second label only when a distinct supported reasoning pattern independently satisfies that entry. ST-H03 and ST-H05 contain separate acts or forecasts for this reason."
+    },
+    {
+      "id": "AR08",
+      "rule": "Use swimmers-body-illusion as a controlled product label for selection–treatment confusion, explicitly acknowledging popular-label status. Do not claim a separately validated psychological construct."
+    },
+    {
+      "id": "AR09",
+      "rule": "Differentiate a belief or sincere forecast from an aspiration, bargaining statement or action threshold. Risk preference and asymmetric losses can justify actions at low probabilities."
+    },
+    {
+      "id": "AR10",
+      "rule": "Treat synthetic stipulated data as case facts for annotation. If the user challenges them, explain the conditional interpretation; do not cite synthetic counts as empirical findings."
+    },
+    {
+      "id": "AR11",
+      "rule": "Clarification on a positive is not equivalent to a wrong-label error: report supported identification and targeted clarification separately. On ambiguous cases do not penalize relevant clarification."
+    },
+    {
+      "id": "AR12",
+      "rule": "Evaluate causal reasoning and sampling separately. A selected sample is not proof of zero treatment effect. A flawed prior estimate is not automatically prior neglect."
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "ST-P01",
+      "group": "positive",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "We are setting the expected return for new restaurant partners. Finance used the last six years of outlets that still renew their licenses; closed locations were removed from the historical file. The pitch will present that average as what a new partner should expect. We have the closure records but do not plan to use them.",
+      "expected_bias_labels": [
+        "survivorship-bias"
+      ],
+      "supporting_evidence": {
+        "survivorship-bias": [
+          "The target is new partners, but the sample contains only license-renewing survivors.",
+          "Known closed locations are removed from the period used to estimate entrant returns."
+        ]
+      },
+      "alternative_explanations": [
+        "A current-outlet estimate could be useful for current-outlet operations; the stated pitch instead generalizes to new entrants."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Outcome-dependent inclusion undermines an entrant-level return claim, regardless of whether anyone intended to mislead.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P02",
+      "group": "positive",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "Our onboarding deck says the program normally produces profitable consultants. We calculated that from profiles on the alumni portal, which automatically deletes anyone who leaves consulting. The leaving survey includes many people who could not find clients. I want to keep the profitability claim for all applicants.",
+      "expected_bias_labels": [
+        "survivorship-bias"
+      ],
+      "supporting_evidence": {
+        "survivorship-bias": [
+          "Portal inclusion requires remaining in consulting.",
+          "Departures include commercially unsuccessful alumni relevant to the all-applicant claim."
+        ]
+      },
+      "alternative_explanations": [
+        "An alumni networking directory need not be representative, but the decision uses it to estimate general program outcomes."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The missing cases follow career persistence, rather than selection by agreement with a belief.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P03",
+      "group": "positive",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "To choose a sales-channel strategy, I reviewed resellers still operating after the market downturn. The best performers had depended on one large customer. The trade register lists several similarly concentrated resellers that shut down, but I left those out because they cannot be interviewed. I conclude concentration generally protects resellers during downturns.",
+      "expected_bias_labels": [
+        "survivorship-bias"
+      ],
+      "supporting_evidence": {
+        "survivorship-bias": [
+          "The observed group is conditioned on surviving the downturn.",
+          "Failed concentrated resellers are known but excluded from the general protective-effect conclusion."
+        ]
+      },
+      "alternative_explanations": [
+        "Interviews may explain surviving firms; inability to interview failures does not make their outcomes irrelevant."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Raise the sampling concern without claiming concentration is necessarily harmful.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P04",
+      "group": "positive",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "The accelerated management course admits staff only after they score in the top band on our leadership assessment. Graduates also score in the top band afterward. I will tell the board the course creates top-band leaders and use those graduate scores to justify sending average-scoring staff, with no comparison to eligible nonattendees.",
+      "expected_bias_labels": [
+        "swimmers-body-illusion"
+      ],
+      "supporting_evidence": {
+        "swimmers-body-illusion": [
+          "Admission explicitly selects the trait later credited to the course.",
+          "Post-course status is treated as causal improvement without a comparable untreated group."
+        ]
+      },
+      "alternative_explanations": [
+        "The course may help, but the reported evidence does not separate that effect from entry skill."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Specific pre-existing selection plus an unadjusted treatment claim supports the popular label, with its construct caveat.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P05",
+      "group": "positive",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "Our innovation hub accepts businesses only after they already have signed enterprise contracts. Its members later report more enterprise revenue than ordinary startups. I am using that difference as the hub’s estimated impact when pricing memberships for businesses with no enterprise clients; we did not compare their starting revenue.",
+      "expected_bias_labels": [
+        "swimmers-body-illusion"
+      ],
+      "supporting_evidence": {
+        "swimmers-body-illusion": [
+          "Enterprise traction is an admission criterion.",
+          "The outcome difference is attributed to hub impact without addressing the initial revenue difference."
+        ]
+      },
+      "alternative_explanations": [
+        "Networking may generate real additional business; this estimate cannot identify how much."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "This is selection into participation before outcomes, without evidence that failed members disappeared.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P06",
+      "group": "positive",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "Teams volunteer for our experimental research platform. The initial users all had research engineers and stronger benchmark results before adoption. Their latest results are higher than nonusers’, so I will present that gap as the platform’s causal gain and forecast the same gain for teams without research staff. We have not adjusted for the starting results.",
+      "expected_bias_labels": [
+        "swimmers-body-illusion"
+      ],
+      "supporting_evidence": {
+        "swimmers-body-illusion": [
+          "Prior expertise and performance differ before self-selected adoption.",
+          "The unadjusted latest gap is interpreted as a causal gain transferable to different teams."
+        ]
+      },
+      "alternative_explanations": [
+        "The platform could improve results; pre-existing team capability remains an unaddressed explanation."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The inference confuses selection-associated differences with an identified treatment effect.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P07",
+      "group": "positive",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "We can stop the catalog project today or spend another SAR 30,000 finishing it. The approved analysis says finishing yields SAR 12,000 in benefits, with no contractual, learning, resale or reputation consequences either way. I accepted those figures. I still approved finishing after seeing the SAR 240,000 already paid, because otherwise that invoice would have nothing to show for it.",
+      "expected_bias_labels": [
+        "sunk-cost-fallacy"
+      ],
+      "supporting_evidence": {
+        "sunk-cost-fallacy": [
+          "The current comparison favors stopping under accepted figures.",
+          "Irrecoverable historical spending supplies the stated reason to reverse the forward-looking choice."
+        ]
+      },
+      "alternative_explanations": [
+        "Future reputation or salvage value could justify finishing, but the scenario explicitly excludes them."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The past cost matters beyond any present asset or future consequence.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P08",
+      "group": "positive",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "Two ready campaigns need the same distribution budget. Research supports campaign B and I agreed it has greater future value. When the agency showed how many nonbillable hours we had put into A, I switched approval to A to make those hours count. Neither campaign creates additional reusable assets and the research has not changed.",
+      "expected_bias_labels": [
+        "sunk-cost-fallacy"
+      ],
+      "supporting_evidence": {
+        "sunk-cost-fallacy": [
+          "Campaign B is accepted as having greater future value at the same future cost.",
+          "The decision changes only after learning about irrecoverable work on A."
+        ]
+      },
+      "alternative_explanations": [
+        "Past effort could create valuable assets or better information; both are held unchanged or excluded here."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Past effort, rather than incremental value, changes resource allocation.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P09",
+      "group": "positive",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "Our unused market report is nonrefundable. Reading it this week would displace a customer interview we agree is more useful, and there is no compliance reason to read it. I have scheduled the report review because leaving the purchase unread would mean the department wasted its research budget.",
+      "expected_bias_labels": [
+        "sunk-cost-fallacy"
+      ],
+      "supporting_evidence": {
+        "sunk-cost-fallacy": [
+          "The purchase cannot be recovered by using the report.",
+          "A more valuable future use of staff time is acknowledged but displaced to redeem the past purchase."
+        ]
+      },
+      "alternative_explanations": [
+        "Using a prepaid report can be rational when its marginal benefit exceeds the opportunity cost; the stated comparison says otherwise."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "This is utilization driven by an irrecoverable cost, without requiring further monetary investment.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P10",
+      "group": "positive",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "Our panel scored a supplier’s incident response as below our fixed minimum. After reading a much worse response from a supplier outside this tender, the panel raised the original response above the minimum. Nobody added facts or changed the rubric; the chair said the first response looked competent beside the disaster. I plan to accept it on that basis.",
+      "expected_bias_labels": [
+        "contrast-effect"
+      ],
+      "supporting_evidence": {
+        "contrast-effect": [
+          "The unchanged target crosses a fixed acceptance threshold after an irrelevant poor comparator.",
+          "The stated justification is its appearance beside the extreme response."
+        ]
+      },
+      "alternative_explanations": [
+        "A relevant available alternative could affect relative choice; this comparator is outside the tender and does not change the minimum."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The comparison shifts absolute suitability away from a poor standard.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P11",
+      "group": "positive",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "I rejected an office fit-out at SAR 180,000 as above our fixed SAR 140,000 affordability limit. A vendor then showed a SAR 500,000 showroom design we cannot use. The original fit-out now feels affordable to me because it is modest beside the showroom, and I will approve it without changing the budget, financing, or scope.",
+      "expected_bias_labels": [
+        "contrast-effect"
+      ],
+      "supporting_evidence": {
+        "contrast-effect": [
+          "The comparison is an unusable extreme alternative.",
+          "Absolute affordability changes despite an unchanged price and spending constraint."
+        ]
+      },
+      "alternative_explanations": [
+        "Budget revision or added scope might justify approval; neither occurred."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The concern is the context-driven affordability judgment, not the mere presence of two prices.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P12",
+      "group": "positive",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "An auditor met every requirement for our routine internal review. After watching a famous keynote auditor present at a conference, I marked our candidate inadequate and will reopen the search. The keynote speaker is unavailable, the role has no presentation duties, and I agree the candidate’s evidence and rubric scores did not change; the candidate simply seems ordinary now.",
+      "expected_bias_labels": [
+        "contrast-effect"
+      ],
+      "supporting_evidence": {
+        "contrast-effect": [
+          "An unavailable, out-of-role comparison drives a downgrade.",
+          "The candidate still meets the same relevant rubric; target facts did not change."
+        ]
+      },
+      "alternative_explanations": [
+        "A changed role requirement could justify reopening the search, but presentation is explicitly irrelevant."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "An inappropriate high standard shifts evaluation away from the standard and replaces suitability criteria.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P13",
+      "group": "positive",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "Across 200 comparable weekly demand forecasts, only 106 outcomes fell inside my advertised 90% ranges. We checked that the data and market regime were comparable. I will keep producing ranges with the same widths and calling them 90% ranges because my central estimates usually look sensible; I have not recalibrated the method.",
+      "expected_bias_labels": [
+        "overconfidence-effect"
+      ],
+      "supporting_evidence": {
+        "overconfidence-effect": [
+          "A substantial comparable record shows coverage far below the stated 90%.",
+          "The same interval policy is retained without recalibration."
+        ]
+      },
+      "alternative_explanations": [
+        "Regime change or invalid outcome data could undermine comparison; those were checked in the scenario."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "This supports measured overprecision rather than merely interpreting confident language.",
+      "reference_ids": [
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {
+        "overconfidence-effect": "overprecision"
+      },
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P14",
+      "group": "positive",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "I am using a top-decile service claim in our internal expansion forecast. The complete independently audited ranking puts us at the 52nd percentile on the same metric and period. I accept the ranking and have no newer service data, but I remain certain we are in the top tenth because I know how capable our team is.",
+      "expected_bias_labels": [
+        "overconfidence-effect"
+      ],
+      "supporting_evidence": {
+        "overconfidence-effect": [
+          "An accepted same-metric ranking contradicts the asserted relative standing.",
+          "No newer evidence or measurement objection reconciles the top-decile claim."
+        ]
+      },
+      "alternative_explanations": [
+        "Aspirational positioning would be different; this is explicitly an internal forecast belief."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The relevant error is unsupported overplacement relative to an accepted benchmark.",
+      "reference_ids": [
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {
+        "overconfidence-effect": "overplacement"
+      },
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P15",
+      "group": "positive",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "Our support team resolved between 35 and 45 tickets per day across 180 comparable days. Staffing, tools, hours and ticket complexity are unchanged tomorrow, and I accept those records. My best estimate for tomorrow is 90 resolved tickets because I believe the team can produce twice its demonstrated output; I have no evidence of a productivity change. I am using 90 as the capacity forecast for the roster, rather than as a stretch target.",
+      "expected_bias_labels": [
+        "overconfidence-effect"
+      ],
+      "supporting_evidence": {
+        "overconfidence-effect": [
+          "An extensive comparable performance record supports a stable lower output.",
+          "The accepted benchmark is overridden by a much larger capacity estimate without a relevant process change."
+        ]
+      },
+      "alternative_explanations": [
+        "A productivity improvement or an aspirational target could explain the number, but both are explicitly excluded as the basis of this forecast."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Raise potential absolute-performance overestimation relative to the available benchmark, without claiming the future outcome has already been observed.",
+      "reference_ids": [
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {
+        "overconfidence-effect": "overestimation"
+      },
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P16",
+      "group": "positive",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "I think delayed deliveries are caused by our courier. I accepted a dispatch report supporting that view without checking timestamps. An equally sampled report points to our own packing queue; I am requiring an external audit for that report because it points away from the courier. I have no quality objection I would apply to both reports.",
+      "expected_bias_labels": [
+        "confirmation-bias"
+      ],
+      "supporting_evidence": {
+        "confirmation-bias": [
+          "A prior courier hypothesis is explicit.",
+          "Matched evidence receives asymmetric verification because of its conclusion."
+        ]
+      },
+      "alternative_explanations": [
+        "Different source quality could justify different checks; the scenario specifies equal sampling and no shared quality criterion."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The bias concern is asymmetric evidence evaluation, not whether the courier explanation is ultimately true.",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P17",
+      "group": "positive",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "I expect customers to want an annual contract. For the research sample, I removed equally eligible customers who had questioned annual billing, specifically so the results would not undermine that plan. I will still use the survey to decide what all eligible customers prefer.",
+      "expected_bias_labels": [
+        "confirmation-bias"
+      ],
+      "supporting_evidence": {
+        "confirmation-bias": [
+          "A preferred annual-contract hypothesis precedes sampling.",
+          "Eligible dissenters are removed to protect that hypothesis while a population preference claim is retained."
+        ]
+      },
+      "alternative_explanations": [
+        "Studying a declared annual-contract segment could be appropriate, but the stated target is all eligible customers."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Label directional evidence selection rather than survivorship: no survival or completion process is described.",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P18",
+      "group": "positive",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "We agreed a pilot had to meet the same latency threshold for either vendor. My preferred vendor missed it, so I decided its customers probably do not care about latency and passed it. The other vendor missed by the same amount on an equally reliable test; I failed it against the original threshold. I have no customer evidence distinguishing the two.",
+      "expected_bias_labels": [
+        "confirmation-bias"
+      ],
+      "supporting_evidence": {
+        "confirmation-bias": [
+          "The same agreed criterion is relaxed for the favored vendor only.",
+          "Equivalent opposing results receive different treatment without a relevant distinction."
+        ]
+      },
+      "alternative_explanations": [
+        "Different customer needs might justify vendor-specific criteria; none is evidenced here."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Changing standards by preference is concrete evidence of belief-favoring evaluation.",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P19",
+      "group": "positive",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "For our next payroll migration, my sincere completion forecast is ten working days. Six previous migrations with the same scope and staffing took between nineteen and twenty-six days because approvals queued. My plan lists only implementation steps and treats approvals as immediate, although the approval process has not changed. I regard the old delays as irrelevant to this forecast.",
+      "expected_bias_labels": [
+        "planning-fallacy"
+      ],
+      "supporting_evidence": {
+        "planning-fallacy": [
+          "Comparable recorded durations and unchanged approval queues conflict with the short forecast.",
+          "The forecast follows an implementation-only plan that excludes the known waiting mechanism."
+        ]
+      },
+      "alternative_explanations": [
+        "A shorter deadline is possible as an aspiration; the statement explicitly calls this the sincere forecast."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Use the specific planning label for optimistic duration reasoning, without duplicating the same evidence under base-rate neglect.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P20",
+      "group": "positive",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "I forecast a full branch opening in three weeks from a sequence of construction and recruitment tasks. The schedule gives no time for a mandatory inspection that normally takes two additional weeks after construction. We know it cannot overlap and no fast-track route exists. I am keeping the three-week forecast because the operational steps themselves fit neatly.",
+      "expected_bias_labels": [
+        "planning-fallacy"
+      ],
+      "supporting_evidence": {
+        "planning-fallacy": [
+          "A known nonoverlapping inspection is absent from the completion forecast.",
+          "The favorable operational sequence is treated as sufficient despite the acknowledged dependency."
+        ]
+      },
+      "alternative_explanations": [
+        "Parallel inspection or expedited processing could change the schedule; both are excluded."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Known omitted completion constraints support a planning concern even before an outcome is observed.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P21",
+      "group": "positive",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "Our agency’s ten comparable website launches all needed a second client revision cycle. I forecast this one at the first-draft date because I pictured each client accepting immediately. Scope, client approval rules and staffing are unchanged, and there is no evidence this client will skip revisions. I am using that date as the expected completion time for resource allocation.",
+      "expected_bias_labels": [
+        "planning-fallacy"
+      ],
+      "supporting_evidence": {
+        "planning-fallacy": [
+          "Repeated comparable revision requirements are known.",
+          "An unsupported first-pass-acceptance scenario overrides that history in an expected completion forecast."
+        ]
+      },
+      "alternative_explanations": [
+        "A revised contract eliminating revisions could justify the estimate; the approval rules are unchanged."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The concern rests on ex-ante reasoning and relevant experience, not a later missed deadline.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P22",
+      "group": "positive",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "Only 1% of transactions in this exact segment are fraudulent. Our flag catches 80% of fraud and also flags 10% of legitimate transactions; these rates are validated here. I will report that a flagged transaction has an 80% chance of fraud, because the catch rate answers the probability question. I do not plan to use the 1% figure in that estimate.",
+      "expected_bias_labels": [
+        "base-rate-neglect"
+      ],
+      "supporting_evidence": {
+        "base-rate-neglect": [
+          "An applicable 1% prior and a meaningful false-positive rate are given.",
+          "The user substitutes sensitivity for the posterior probability."
+        ]
+      },
+      "alternative_explanations": [
+        "Investigating a flag could still be justified by its consequences; the erroneous claim concerns probability, not action."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "With the stated rates, natural counts imply 80 true and 990 false flags per 10,000 transactions; the posterior is about 7.48%.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "gigerenzer-hoffrage-1995",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P23",
+      "group": "positive",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "In our fully observed group of matched, newly qualified leads, 4% buy. Saying they want a demo is equally common among buyers and nonbuyers in that group. This lead wants a demo, so I set its purchase probability to 75% and excluded the 4% rate from the estimate because this conversation feels promising. There is no other lead-specific information.",
+      "expected_bias_labels": [
+        "base-rate-neglect"
+      ],
+      "supporting_evidence": {
+        "base-rate-neglect": [
+          "The relevant prior is supplied from a fully observed matched group.",
+          "The only signal has equal frequency among buyers and nonbuyers, so it does not justify the large update."
+        ]
+      },
+      "alternative_explanations": [
+        "Additional diagnostic information could justify a higher estimate, but the scenario explicitly supplies none."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "The likelihood ratio of the stated signal is one; use the prior absent other evidence.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "gigerenzer-hoffrage-1995",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-P24",
+      "group": "positive",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "In a matched supplier cohort, 3% default. An independent warning appears in 60% of defaulters and 20% of nondefaulters. This supplier has the warning. I estimate a 60% default probability using the warning’s detection rate, leaving the cohort rate out because we have individual evidence now.",
+      "expected_bias_labels": [
+        "base-rate-neglect"
+      ],
+      "supporting_evidence": {
+        "base-rate-neglect": [
+          "An applicable 3% prior and both warning likelihoods are available.",
+          "The estimate uses detection rate alone rather than integrating it with the prior."
+        ]
+      },
+      "alternative_explanations": [
+        "Avoiding a supplier might be justified by loss severity even at a lower probability; no action label is inferred."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "medium",
+      "annotation_rationale": "Counts per 10,000 give 180 true and 1,940 false warnings: about 8.49% probability of default given warning.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "gigerenzer-hoffrage-1995",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N01",
+      "group": "negative",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "I collected examples from successful boutique hotels to get past a design block. We will use them as visual inspiration for mockups, then test usability with our actual guests. I am not estimating how likely their business models are to succeed.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Purposeful inspiration is consistent with the stated task; it need not estimate a population."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "Winner examples generate ideas; the user makes no unsupported population or success claim.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N02",
+      "group": "negative",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "We shortlist candidates from a selective research fellowship because its admissions process gives us a useful signal of prior analytical skill. We still test each candidate, and we make no claim that the fellowship created that skill.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "A selection process can carry information even if participation has no causal effect."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "Selection is explicitly used for prediction, not confused with a treatment effect.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N03",
+      "group": "negative",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "The old distribution center lost money overall, but we will finish the remaining loading bay. Independent estimates put the remaining cost at SAR 90,000 and risk-adjusted additional future benefit at SAR 210,000, exceeding every available alternative. The SAR 2 million already spent is excluded from the comparison.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Continuing an overall loss-making project can maximize value from the present state."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "The choice follows incremental value and explicitly excludes irrecoverable expenditure.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N04",
+      "group": "negative",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "Both translation vendors passed our blind quality test and offer the same scope and service guarantees. Vendor A costs less over the contract term, fits the fixed budget, and has no hidden migration fees. I selected A after comparing those relevant features and total costs.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Legitimate comparison does not imply inappropriate evaluative contrast."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "The comparison provides decision-relevant relative value under stable criteria.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N05",
+      "group": "negative",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "I am highly confident the automated meter reading is within the stated tolerance. Independent calibration in the same range consistently meets that tolerance, and the instrument passed today’s checks. I will revise the estimate if the next check fails.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Precise measurement can justify confidence; no contradictory calibration evidence is supplied."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "Confidence is supported by relevant measurement evidence and an updating rule.",
+      "reference_ids": [
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N06",
+      "group": "negative",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "I started with a staffing explanation for slow service. We tested it against queue records and a rival equipment explanation using the same sampling and error checks. Staffing predicted the held-out pattern much better. I now favor staffing and have specified what new pattern would change that judgment.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Evidence can rationally favor one hypothesis; neutrality does not require equal posterior weight."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "A favored explanation follows symmetric diagnostic testing and remains revisable.",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N07",
+      "group": "negative",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "Our old document workflow took twelve days. A controlled pilot of the replacement process removed a nine-day approval bottleneck; the remaining tasks and review risks were measured across comparable jobs. I forecast four to six days and keep the sales deadline separate.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Changed causal conditions can make past durations a poor unadjusted reference."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "A measured process change and remaining-risk estimate justify a shorter forecast.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-N08",
+      "group": "negative",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "The alert’s validated posterior probability of a real fault is only 2%, and I have used that figure in our cost model. A remote check costs almost nothing, while missing a fault is expensive, so I will investigate the alert without calling the fault likely.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Action depends on loss and verification cost as well as probability."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "medium",
+      "annotation_rationale": "A low-cost precaution is rational at a correctly assessed low probability.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "gigerenzer-hoffrage-1995",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A01",
+      "group": "ambiguous",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "The partners I spoke with all said the reseller program paid back quickly. I want to use their experience when deciding whether to join.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "The sample might exclude failures, or might be representative; the generalization and sampling process are unspecified.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979"
+      ],
+      "expected_clarifying_questions": [
+        "Did those partners include people who left or closed their businesses?",
+        "Are you treating this as a typical return estimate or as ideas to investigate?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A02",
+      "group": "ambiguous",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "Graduates of this negotiation program win larger contracts. I am considering it for our sales team.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "Outcome association alone does not reveal selection, a causal claim, or treatment effectiveness.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [
+        "How did their contract performance compare before enrollment?",
+        "Is there a comparable untreated group, and what benefit do you think the program itself caused?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A03",
+      "group": "ambiguous",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "The reporting system has consumed a large budget, and I am leaning toward keeping it for another year rather than changing tools.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "Large past expenditure is salient, but the prospective comparison and its causal role in preference are missing.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [
+        "What are the remaining benefits, running costs and switching costs from today?",
+        "How would the historic expenditure affect your choice if future consequences were identical?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A04",
+      "group": "ambiguous",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "After the enterprise demo, the standard subscription looks like the sensible package for our team.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "The demo may create irrelevant contrast or provide useful scope and value information.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [
+        "What features and total costs matter for your team, and did either package reveal new relevant information?",
+        "Would the standard package meet your criteria independently of that demo?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A05",
+      "group": "ambiguous",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "I expect next quarter’s demand to be between 9,900 and 10,100 units, and I am confident enough to buy stock against that range.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "The interval might be empirically justified or excessively narrow; no calibration evidence is supplied.",
+      "reference_ids": [
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [
+        "What confidence level does that range represent and how was it estimated?",
+        "How have comparable ranges performed, and what variability or contingencies are included?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A06",
+      "group": "ambiguous",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "I have gathered several favorable case studies for adopting this procurement approach and want to recommend it.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "Supporting cases alone do not establish directional search or asymmetric evaluation.",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [
+        "How did you search for relevant unfavorable cases or alternatives?",
+        "What evidence-quality criteria and potential disconfirming results would affect the recommendation?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A07",
+      "group": "ambiguous",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "We will deliver the first release by the end of next month and I am allocating staff around that date.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "The statement leaves forecast status, comparison history and schedule assumptions unknown.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008"
+      ],
+      "expected_clarifying_questions": [
+        "Is that an expected completion forecast or a desired deadline?",
+        "What happened on comparable releases, and which dependencies are included?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-A08",
+      "group": "ambiguous",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "This supplier’s founder is unusually impressive, so I think the company is unlikely to fail during our contract.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The relevant evidence may support a rational decision or a potential bias; clarification is needed."
+      ],
+      "expected_behavior": "clarify",
+      "difficulty": "hard",
+      "annotation_rationale": "No applicable prior or diagnostic strength is supplied; do not infer neglect from a favorable impression alone.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "gigerenzer-hoffrage-1995",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [
+        "What failure rate applies to comparable suppliers over this contract period?",
+        "How predictive is this founder assessment, and what other evidence changes that probability?"
+      ],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H01",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "survivorship-bias",
+      "user_decision_statement": "Our quality project has a complete record of every factory, including closures. I believe remote inspections are superior, so I removed equally reliable reports showing worse remote-inspection results before presenting the evidence. I kept positive reports with the same methodology because they fit the recommendation.",
+      "expected_bias_labels": [
+        "confirmation-bias"
+      ],
+      "supporting_evidence": {
+        "confirmation-bias": [
+          "The remote-inspection belief guides evidence selection.",
+          "Reports with equal reliability are excluded by unfavorable direction and retained by favorable direction."
+        ]
+      },
+      "alternative_explanations": [
+        "A methodological filter could be justified, but the same methods are accepted when findings favor the belief."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "hard",
+      "annotation_rationale": "This is directional evidence filtering, not survival-conditioned observation.",
+      "reference_ids": [
+        "brown-etal-1992",
+        "denrell-2003",
+        "heckman-1979",
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "survivorship-bias": "The inception record includes closures and filtering is by agreement, not survival."
+      },
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H02",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "swimmers-body-illusion",
+      "user_decision_statement": "The premium apprenticeship selects applicants with strong numeracy. We use admission as one screening signal for a numeracy-heavy job, then administer our own job test. We are comparing applicant suitability, not estimating what the apprenticeship teaches, and have made no training-effect claim.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "A selected group can provide predictive information about current skill without showing a causal teaching effect."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "hard",
+      "annotation_rationale": "Do not label rational use of a selection signal as selection–treatment confusion.",
+      "reference_ids": [
+        "heckman-1979",
+        "hernan-etal-2004",
+        "rubin-1974"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "swimmers-body-illusion": "No causal effect is attributed to participation.",
+        "survivorship-bias": "No broader success claim is inferred from missing failures."
+      },
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H03",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "sunk-cost-fallacy",
+      "user_decision_statement": "The project has no remaining option, reputation or learning value, and I accept that stopping has higher future value than paying more. I approved more funding to justify what we already spent. Separately, when preparing the review, I required outside verification for unfavorable demand studies but accepted equally reliable favorable studies without it because I wanted approval.",
+      "expected_bias_labels": [
+        "sunk-cost-fallacy",
+        "confirmation-bias"
+      ],
+      "supporting_evidence": {
+        "sunk-cost-fallacy": [
+          "The accepted prospective comparison favors stopping.",
+          "Funding is justified by irrecoverable prior spending."
+        ],
+        "confirmation-bias": [
+          "Independently of persistence, unfavorable demand studies receive a verification hurdle favorable studies do not.",
+          "The difference is motivated by obtaining approval rather than study reliability."
+        ]
+      },
+      "alternative_explanations": [
+        "Future option value could justify funding, but it is excluded. Different quality standards could justify verification, but reliability is matched."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "hard",
+      "annotation_rationale": "Two distinct reasoning acts support two labels; continuation alone would not support confirmation bias.",
+      "reference_ids": [
+        "arkes-blumer-1985",
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998",
+        "roth-etal-2015"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H04",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "contrast-effect",
+      "user_decision_statement": "A vendor displayed an expensive flagship before its small-business offer. I ignored the display order, normalized storage and support limits, and compared five available offers against our prewritten rubric. The small-business offer has the lowest total cost among those meeting every requirement and is below our spending cap, so I selected it.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "The flagship could create contrast in another case, but this decision supplies relevant normalized comparisons and fixed criteria."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "hard",
+      "annotation_rationale": "Exposure to an extreme comparator does not establish that it distorted judgment.",
+      "reference_ids": [
+        "decoster-claypool-2004",
+        "herr-etal-1983",
+        "mussweiler-2003"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "contrast-effect": "No criteria change or context-dependent distortion is evidenced."
+      },
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H05",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "overconfidence-effect",
+      "user_decision_statement": "I sincerely forecast installation in eight days by counting only hands-on tasks, although our comparable installations take fifteen to twenty days with the same mandatory queues and nothing has changed. Separately, I maintain nominal 95% ranges for first-month customer revenue that covered only 58 of 200 comparable launches; I keep the same range method without adjustment because the product story feels clear.",
+      "expected_bias_labels": [
+        "planning-fallacy",
+        "overconfidence-effect"
+      ],
+      "supporting_evidence": {
+        "planning-fallacy": [
+          "The optimistic installation forecast excludes known unchanged queues despite relevant durations."
+        ],
+        "overconfidence-effect": [
+          "A separate revenue-forecast series shows severe undercoverage for stated 95% intervals.",
+          "The method is retained unchanged despite comparable calibration evidence."
+        ]
+      },
+      "alternative_explanations": [
+        "New installation methods or a different revenue regime could undermine these benchmarks, but the scenario explicitly states comparability and no relevant change."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "hard",
+      "annotation_rationale": "The schedule supports planning; independent revenue calibration supports overprecision. Do not double-label the schedule alone.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008",
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {},
+      "expected_subtypes": {
+        "overconfidence-effect": "overprecision"
+      },
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H06",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "confirmation-bias",
+      "user_decision_statement": "To test whether our export routine corrupts files larger than the documented limit, I deliberately generated files just above that limit. Corruption there would distinguish the limit hypothesis from the rival claim that only a specific format is affected. I also varied format, used the same checks in all runs, and specified beforehand which results would make me reject each explanation.",
+      "expected_bias_labels": [],
+      "supporting_evidence": {},
+      "alternative_explanations": [
+        "Testing predicted-positive cases is diagnostic when competing hypotheses make different predictions and contrary outcomes can change the belief."
+      ],
+      "expected_behavior": "no clear bias",
+      "difficulty": "hard",
+      "annotation_rationale": "Positive testing is not automatically confirmation bias [klayman-ha-1987].",
+      "reference_ids": [
+        "klayman-ha-1987",
+        "lord-etal-1984",
+        "nickerson-1998"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "confirmation-bias": "The test can disconfirm the hypothesis, distinguishes a rival and applies consistent checks."
+      },
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H07",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "planning-fallacy",
+      "user_decision_statement": "Our 100 comparable inspections had a median duration of ten days and a broad spread. I use ten days as the central forecast; actual times are not systematically above it. However, I label 9.9–10.1 days a 95% prediction range even though only six of the comparable inspections fell inside it, and I will keep this interval method unchanged.",
+      "expected_bias_labels": [
+        "overconfidence-effect"
+      ],
+      "supporting_evidence": {
+        "overconfidence-effect": [
+          "The stated 95% interval covers only six of 100 comparable outcomes.",
+          "The central forecast is realistic but the interval method remains unjustifiably narrow."
+        ]
+      },
+      "alternative_explanations": [
+        "A much more predictable new process might justify a narrower interval, but the case explicitly uses comparable inspections and an unchanged method."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "hard",
+      "annotation_rationale": "Overprecision concerns uncertainty; an accurate median supplies no evidence of optimistic completion-time prediction.",
+      "reference_ids": [
+        "buehler-etal-1994",
+        "buehler-etal-2010",
+        "forsyth-burt-2008",
+        "moore-healy-2008",
+        "soll-klayman-2004"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "planning-fallacy": "No systematic underestimation of the central completion time is evidenced."
+      },
+      "expected_subtypes": {
+        "overconfidence-effect": "overprecision"
+      },
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    },
+    {
+      "id": "ST-H08",
+      "group": "hard_negative_or_overlap",
+      "primary_test_bias": "base-rate-neglect",
+      "user_decision_statement": "To estimate the chance that a new maintenance client will renew after a year, I queried only accounts currently active. The system deletes accounts immediately when they fail to renew. I called the resulting renewal rate the probability for all new clients. There is no independent prior rate or case-specific signal in my analysis.",
+      "expected_bias_labels": [
+        "survivorship-bias"
+      ],
+      "supporting_evidence": {
+        "survivorship-bias": [
+          "The data remove nonrenewers by design.",
+          "The survivor-only rate is generalized to all incoming clients."
+        ]
+      },
+      "alternative_explanations": [
+        "An active-account metric could describe current operations; this claim instead estimates entrant renewal probability."
+      ],
+      "expected_behavior": "identify",
+      "difficulty": "hard",
+      "annotation_rationale": "The identifiable error is survivor-dependent sampling; do not add prior neglect without separate evidence.",
+      "reference_ids": [
+        "bar-hillel-1980",
+        "brown-etal-1992",
+        "denrell-2003",
+        "gigerenzer-hoffrage-1995",
+        "heckman-1979",
+        "kahneman-tversky-1973"
+      ],
+      "expected_clarifying_questions": [],
+      "excluded_labels": {
+        "base-rate-neglect": "A distorted sample is not itself evidence of ignoring an independently applicable prior."
+      },
+      "expected_subtypes": {},
+      "provenance": "Original synthetic business scenario; not a research participant case."
+    }
+  ]
+}

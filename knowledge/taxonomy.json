@@ -1,0 +1,288 @@
+{
+  "schema_version": "1.0.0",
+  "version": "1.0.0",
+  "reviewed_on": "2026-11-18",
+  "language": "en",
+  "biases": [
+    {
+      "id": "survivorship-bias",
+      "name": "Survivorship Bias",
+      "aliases": [
+        "survivor bias",
+        "survival-conditioned sampling"
+      ],
+      "category": "selection_and_sampling",
+      "related_biases": [
+        "swimmers-body-illusion",
+        "base-rate-neglect",
+        "confirmation-bias"
+      ],
+      "file": "biases/survivorship-bias.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Identify the target population and the actual observed sample.",
+        "Show that inclusion depends on survival or a related outcome.",
+        "Locate the broader inference that requires the missing cases; a list of winners alone is insufficient."
+      ],
+      "do_not_label_when": [
+        "The user only wants creative inspiration or a tentative starting framework from success stories.",
+        "Neither the sampling process nor the scope of the inference is known: clarify first.",
+        "Do not infer bias from business failure, persistence, or admiration for a successful company alone."
+      ]
+    },
+    {
+      "id": "swimmers-body-illusion",
+      "name": "Swimmer's Body Illusion",
+      "aliases": [
+        "swimmer’s body illusion",
+        "selection–treatment confusion",
+        "selection mistaken for treatment effect"
+      ],
+      "category": "causal_attribution_popular_label",
+      "related_biases": [
+        "survivorship-bias",
+        "base-rate-neglect"
+      ],
+      "file": "biases/swimmers-body-illusion.md",
+      "construct_status": "popular_label_operationalized_as_selection_treatment_confusion",
+      "minimum_evidence": [
+        "An explicit causal attribution from participation to an outcome.",
+        "A concrete reason pre-existing characteristics affect who enters or is observed.",
+        "The causal claim fails to address those differences; merely mentioning an elite institution is insufficient."
+      ],
+      "do_not_label_when": [
+        "No causal claim is made; the user seeks inspiration or uses a resource provisionally.",
+        "Selection mechanisms or baseline comparability are unknown: ask about them.",
+        "Do not infer selection fully explains a result, or that a participant lacks merit."
+      ]
+    },
+    {
+      "id": "sunk-cost-fallacy",
+      "name": "Sunk Cost Fallacy",
+      "aliases": [
+        "sunk-cost effect",
+        "sunk cost bias"
+      ],
+      "category": "resource_allocation",
+      "related_biases": [
+        "confirmation-bias",
+        "overconfidence-effect"
+      ],
+      "file": "biases/sunk-cost-fallacy.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Identify a genuinely irrecoverable past investment.",
+        "Identify the current alternatives and relevant future consequences.",
+        "Show that past investment drives preference beyond its effects on the current state."
+      ],
+      "do_not_label_when": [
+        "The user says only that much has been invested and the future analysis is missing: clarify.",
+        "A project fails after a reasonable decision; outcomes alone do not reveal sunk-cost reasoning.",
+        "A person perseveres for an explicit future benefit consistent with their objectives."
+      ]
+    },
+    {
+      "id": "contrast-effect",
+      "name": "Contrast Effect",
+      "aliases": [
+        "evaluative contrast",
+        "judgmental contrast"
+      ],
+      "category": "context_dependent_judgment",
+      "related_biases": [
+        "overconfidence-effect",
+        "confirmation-bias"
+      ],
+      "file": "biases/contrast-effect.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Name the target, comparison standard and dimension being judged.",
+        "Show a context-linked change or explicit substitution of an inappropriate comparator.",
+        "Establish that relevant target facts and decision criteria have not changed; ordinary relative ranking is insufficient."
+      ],
+      "do_not_label_when": [
+        "Only two prices or candidates are mentioned without evidence of distorted evaluation.",
+        "The comparison’s relevance is unknown: clarify the objective and scope.",
+        "A high or low number alone is not evidence of contrast."
+      ]
+    },
+    {
+      "id": "overconfidence-effect",
+      "name": "Overconfidence Effect",
+      "aliases": [
+        "overconfidence",
+        "overestimation",
+        "overplacement",
+        "overprecision"
+      ],
+      "category": "confidence_calibration",
+      "related_biases": [
+        "planning-fallacy",
+        "confirmation-bias",
+        "base-rate-neglect"
+      ],
+      "file": "biases/overconfidence-effect.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Specify what is predicted or compared and the confidence subtype.",
+        "For a measured claim, identify an appropriate accuracy, ranking or coverage benchmark.",
+        "For an unsupported-certainty concern, cite the explicit gap between certainty and the user’s available evidence; do not invent calibration data."
+      ],
+      "do_not_label_when": [
+        "The user sounds assertive or pursues an ambitious plan without revealing probability beliefs.",
+        "Only one surprising result is known.",
+        "The model lacks access to evidence underlying the estimate: ask for it rather than judging the speaker’s traits."
+      ]
+    },
+    {
+      "id": "confirmation-bias",
+      "name": "Confirmation Bias",
+      "aliases": [
+        "confirmatory bias",
+        "belief-favoring evidence evaluation"
+      ],
+      "category": "information_search_and_evaluation",
+      "related_biases": [
+        "survivorship-bias",
+        "sunk-cost-fallacy",
+        "overconfidence-effect"
+      ],
+      "file": "biases/confirmation-bias.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Name the pre-existing hypothesis or expectation.",
+        "Show specific relevant evidence or tests treated differently because of agreement.",
+        "Consider reliability, information value and decision scope before treating the asymmetry as unjustified."
+      ],
+      "do_not_label_when": [
+        "Only supportive material happens to be available and the search process is unknown.",
+        "The user prefers one option or rejects a weak opposing argument.",
+        "A framework is adopted as a revisable starting point, with no assumption its author’s outcome generalizes."
+      ]
+    },
+    {
+      "id": "planning-fallacy",
+      "name": "Planning Fallacy",
+      "aliases": [
+        "optimistic completion-time prediction",
+        "inside-view scheduling bias"
+      ],
+      "category": "forecasting_and_planning",
+      "related_biases": [
+        "overconfidence-effect",
+        "base-rate-neglect"
+      ],
+      "file": "biases/planning-fallacy.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Identify an actual forecast of completion time rather than a target.",
+        "Identify comparable historical duration evidence or known omitted scheduling constraints.",
+        "Show that favorable plan-based reasoning overrides that information without an adequate adjustment."
+      ],
+      "do_not_label_when": [
+        "Only a deadline or ambition is reported: clarify whether it is a forecast.",
+        "No basis for assessing task similarity or duration is available.",
+        "Do not infer the bias just because a project is late or expensive."
+      ]
+    },
+    {
+      "id": "base-rate-neglect",
+      "name": "Base-Rate Neglect",
+      "aliases": [
+        "base rate fallacy",
+        "prior-probability neglect"
+      ],
+      "category": "probabilistic_inference",
+      "related_biases": [
+        "survivorship-bias",
+        "planning-fallacy",
+        "overconfidence-effect"
+      ],
+      "file": "biases/base-rate-neglect.md",
+      "construct_status": "established_research_topic",
+      "minimum_evidence": [
+        "Identify the target event and an applicable prior/reference class.",
+        "Specify the user’s probability inference, not merely their action.",
+        "Show underweighting relative to the signal’s diagnosticity or an explicitly dismissed relevant prior."
+      ],
+      "do_not_label_when": [
+        "No suitable prior or signal performance is known: ask for the reference class and accuracy.",
+        "A rare-event decision is made without any probability claim.",
+        "The user offers evidence of a genuinely different process; assess its relevance rather than insisting on a broad average."
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "source": "survivorship-bias",
+      "target": "swimmers-body-illusion",
+      "distinction": "Both involve selection; distinguish missing survivors from pre-existing participation differences misattributed to treatment."
+    },
+    {
+      "source": "survivorship-bias",
+      "target": "base-rate-neglect",
+      "distinction": "Survival filtering can corrupt a rate; prior neglect requires separate evidence of underweighting an applicable prior."
+    },
+    {
+      "source": "survivorship-bias",
+      "target": "confirmation-bias",
+      "distinction": "Selection by survival differs from belief-favoring evidence filtering."
+    },
+    {
+      "source": "planning-fallacy",
+      "target": "overconfidence-effect",
+      "distinction": "Optimistic completion forecasts differ from excessive precision; do not duplicate one schedule claim."
+    },
+    {
+      "source": "planning-fallacy",
+      "target": "base-rate-neglect",
+      "distinction": "Ignored duration history can overlap conceptually; use planning as the specific supported label unless another probability judgment is independently affected."
+    },
+    {
+      "source": "sunk-cost-fallacy",
+      "target": "confirmation-bias",
+      "distinction": "Continuing to redeem past spend differs from selectively evaluating evidence; both require separate support."
+    },
+    {
+      "source": "overconfidence-effect",
+      "target": "base-rate-neglect",
+      "distinction": "Miscalibrated certainty and failure to integrate priors are different errors."
+    },
+    {
+      "source": "contrast-effect",
+      "target": "overconfidence-effect",
+      "distinction": "A comparison-driven rating shift differs from miscalibration of confidence."
+    },
+    {
+      "source": "confirmation-bias",
+      "target": "overconfidence-effect",
+      "distinction": "Directional evidence evaluation can contribute to excessive certainty but does not establish it."
+    },
+    {
+      "source": "swimmers-body-illusion",
+      "target": "base-rate-neglect",
+      "distinction": "Selection can alter the relevant reference class; do not impose an inapplicable broad prior."
+    }
+  ],
+  "label_policy": {
+    "supported": "Raise a potential concern with specific evidence; this is not a psychological diagnosis.",
+    "ambiguous": "Ask a neutral question; no confirmed bias label.",
+    "insufficient": "Abstain or say no clear bias based on the information supplied.",
+    "overlap": "Prefer specificity; add labels only for independently supported reasoning patterns."
+  },
+  "overconfidence_subtypes": [
+    "overestimation",
+    "overplacement",
+    "overprecision"
+  ],
+  "category_definitions": {
+    "selection_and_sampling": "Outcome-dependent observation and generalization.",
+    "causal_attribution_popular_label": "Popular label for confusing pre-existing selection differences with treatment effects.",
+    "resource_allocation": "Irrecoverable expenditure improperly influencing current allocation.",
+    "context_dependent_judgment": "Target evaluation changes with an inappropriate comparison context.",
+    "confidence_calibration": "Accuracy, relative rank or uncertainty mismatches the expressed confidence.",
+    "information_search_and_evaluation": "Unjustified belief-favoring evidence search or evaluation.",
+    "forecasting_and_planning": "Optimistic completion-time prediction despite relevant contrary duration evidence.",
+    "probabilistic_inference": "Insufficient integration of an applicable prior with diagnostic evidence."
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.0.0",
+  "verified_on": "2026-11-18",
+  "scope": "Targeted academic literature verification, not a systematic review. Access levels disclose abstract-only checks; no claim of universal replication or exhaustive coverage.",
+  "references": [
+    {
+      "id": "denrell-2003",
+      "authors": [
+        "Denrell, J."
+      ],
+      "year": 2003,
+      "title": "Vicarious Learning, Undersampling of Failure, and the Myths of Management",
+      "container_title": "Organization Science",
+      "volume": "14",
+      "issue": "3",
+      "pages": "227–243",
+      "doi": "10.1287/orsc.14.2.227.15164",
+      "url": "https://doi.org/10.1287/orsc.14.2.227.15164",
+      "source_type": "theoretical_analysis",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubsonline.informs.org/doi/pdf/10.1287/orsc.14.2.227.15164",
+        "access_level": "publisher_indexed_abstract",
+        "claim_support": "Models show how observing surviving organizations can make risky practices appear beneficial even without a population-level benefit.",
+        "limits": "A theoretical mechanism, not a finding that all successful practices are ineffective.",
+        "notes": "Publisher places this in issue 3; the DOI genuinely contains 14.2. Preserve the registered DOI."
+      }
+    },
+    {
+      "id": "brown-etal-1992",
+      "authors": [
+        "Brown, S. J.",
+        "Goetzmann, W.",
+        "Ibbotson, R. G.",
+        "Ross, S. A."
+      ],
+      "year": 1992,
+      "title": "Survivorship Bias in Performance Studies",
+      "container_title": "The Review of Financial Studies",
+      "volume": "5",
+      "issue": "4",
+      "pages": "553–580",
+      "doi": "10.1093/rfs/5.4.553",
+      "url": "https://doi.org/10.1093/rfs/5.4.553",
+      "source_type": "analytical_and_numerical_study",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://academic.oup.com/rfs/article-abstract/5/4/553/1590264",
+        "access_level": "publisher_abstract",
+        "claim_support": "Survivorship truncation can produce apparent persistence in fund performance in their model and numerical examples.",
+        "limits": "Does not establish that all observed persistence is spurious.",
+        "notes": "Use the journal issue year 1992, not the later website migration date."
+      }
+    },
+    {
+      "id": "heckman-1979",
+      "authors": [
+        "Heckman, J. J."
+      ],
+      "year": 1979,
+      "title": "Sample Selection Bias as a Specification Error",
+      "container_title": "Econometrica",
+      "volume": "47",
+      "issue": "1",
+      "pages": "153–161",
+      "doi": "10.2307/1912352",
+      "url": "https://doi.org/10.2307/1912352",
+      "source_type": "econometric_theory",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://www.jstor.org/stable/1912352",
+        "access_level": "indexed_journal_record_and_author_working_paper_abstract",
+        "claim_support": "Formalizes nonrandom sample selection as a specification problem; correction depends on a model and assumptions.",
+        "limits": "The econometric correction is not a universal repair for missing cases.",
+        "notes": "Journal metadata checked against JSTOR; mechanism cross-checked against the author's NBER working paper https://www.nber.org/papers/w0172 (1977). Do not conflate the working-paper DOI/year with this journal article."
+      }
+    },
+    {
+      "id": "hernan-etal-2004",
+      "authors": [
+        "Hernán, M. A.",
+        "Hernández-Díaz, S.",
+        "Robins, J. M."
+      ],
+      "year": 2004,
+      "title": "A Structural Approach to Selection Bias",
+      "container_title": "Epidemiology",
+      "volume": "15",
+      "issue": "5",
+      "pages": "615–625",
+      "doi": "10.1097/01.ede.0000135174.63482.43",
+      "url": "https://doi.org/10.1097/01.ede.0000135174.63482.43",
+      "source_type": "causal_methodology",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/15308962/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Distinguishes bias from conditioning on common effects from confounding by common causes.",
+        "limits": "Epidemiologic technical usage is narrower than everyday use of selection bias; not direct validation of a popular psychology label.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "rubin-1974",
+      "authors": [
+        "Rubin, D. B."
+      ],
+      "year": 1974,
+      "title": "Estimating Causal Effects of Treatments in Randomized and Nonrandomized Studies",
+      "container_title": "Journal of Educational Psychology",
+      "volume": "66",
+      "issue": "5",
+      "pages": "688–701",
+      "doi": "10.1037/h0037350",
+      "url": "https://doi.org/10.1037/h0037350",
+      "source_type": "causal_methodology",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://dash.harvard.edu/entities/publication/73120378-82c0-6bd4-e053-0100007fdf3b",
+        "access_level": "author_institution_record_and_abstract",
+        "claim_support": "Discusses randomization and controlled nonrandomized comparisons for estimating treatment effects.",
+        "limits": "Not a swimmer study; observational comparisons require defensible assumptions, not merely matching on a few variables.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "arkes-blumer-1985",
+      "authors": [
+        "Arkes, H. R.",
+        "Blumer, C."
+      ],
+      "year": 1985,
+      "title": "The Psychology of Sunk Cost",
+      "container_title": "Organizational Behavior and Human Decision Processes",
+      "volume": "35",
+      "issue": "1",
+      "pages": "124–140",
+      "doi": "10.1016/0749-5978(85)90049-4",
+      "url": "https://doi.org/10.1016/0749-5978(85)90049-4",
+      "source_type": "field_and_questionnaire_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://www.sciencedirect.com/science/article/abs/pii/0749597885900494",
+        "access_level": "publisher_indexed_abstract",
+        "claim_support": "Theater-ticket field evidence and questionnaire studies show expenditure-related persistence; waste avoidance is a proposed explanation.",
+        "limits": "Not proof that all persistence is irrational or that waste avoidance is the only mechanism.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "roth-etal-2015",
+      "authors": [
+        "Roth, S.",
+        "Robbert, T.",
+        "Straus, L."
+      ],
+      "year": 2015,
+      "title": "On the Sunk-Cost Effect in Economic Decision-Making: A Meta-Analytic Review",
+      "container_title": "Business Research",
+      "volume": "8",
+      "issue": null,
+      "pages": "99–138",
+      "doi": "10.1007/s40685-014-0014-8",
+      "url": "https://doi.org/10.1007/s40685-014-0014-8",
+      "source_type": "meta_analysis",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://link.springer.com/article/10.1007/s40685-014-0014-8",
+        "access_level": "full_text_selected_sections",
+        "claim_support": "Supports a monetary sunk-cost effect whose magnitude and moderators depend on utilization versus progress decisions.",
+        "limits": "Heterogeneous decision types limit generalization; economic familiarity does not reliably eliminate the effect.",
+        "notes": "Online publication 2014; journal volume year 2015 is used consistently."
+      }
+    },
+    {
+      "id": "herr-etal-1983",
+      "authors": [
+        "Herr, P. M.",
+        "Sherman, S. J.",
+        "Fazio, R. H."
+      ],
+      "year": 1983,
+      "title": "On the Consequences of Priming: Assimilation and Contrast Effects",
+      "container_title": "Journal of Experimental Social Psychology",
+      "volume": "19",
+      "issue": "4",
+      "pages": "323–340",
+      "doi": "10.1016/0022-1031(83)90026-4",
+      "url": "https://doi.org/10.1016/0022-1031(83)90026-4",
+      "source_type": "laboratory_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://www.sciencedirect.com/science/article/abs/pii/0022103183900264",
+        "access_level": "publisher_indexed_abstract",
+        "claim_support": "Animal-judgment experiments found assimilation or contrast depending on exemplar extremity and target ambiguity.",
+        "limits": "A specific laboratory task, not direct evidence about hiring or software purchasing.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "mussweiler-2003",
+      "authors": [
+        "Mussweiler, T."
+      ],
+      "year": 2003,
+      "title": "Comparison Processes in Social Judgment: Mechanisms and Consequences",
+      "container_title": "Psychological Review",
+      "volume": "110",
+      "issue": "3",
+      "pages": "472–489",
+      "doi": "10.1037/0033-295X.110.3.472",
+      "url": "https://doi.org/10.1037/0033-295X.110.3.472",
+      "source_type": "theoretical_review",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/12885111/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Selective-accessibility account links similarity testing with assimilation and dissimilarity testing with contrast.",
+        "limits": "A theoretical integration; comparison does not invariably produce contrast.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "decoster-claypool-2004",
+      "authors": [
+        "DeCoster, J.",
+        "Claypool, H. M."
+      ],
+      "year": 2004,
+      "title": "A Meta-Analysis of Priming Effects on Impression Formation Supporting a General Model of Informational Biases",
+      "container_title": "Personality and Social Psychology Review",
+      "volume": "8",
+      "issue": "1",
+      "pages": "2–27",
+      "doi": "10.1207/S15327957PSPR0801_1",
+      "url": "https://doi.org/10.1207/S15327957PSPR0801_1",
+      "source_type": "meta_analysis",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/15121538/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Synthesizes impression-formation priming effects, distinguishing assimilation from anchoring/correction processes producing contrast.",
+        "limits": "This older synthesis is task-specific and is not a contemporary replication audit of all priming research.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "moore-healy-2008",
+      "authors": [
+        "Moore, D. A.",
+        "Healy, P. J."
+      ],
+      "year": 2008,
+      "title": "The Trouble With Overconfidence",
+      "container_title": "Psychological Review",
+      "volume": "115",
+      "issue": "2",
+      "pages": "502–517",
+      "doi": "10.1037/0033-295X.115.2.502",
+      "url": "https://doi.org/10.1037/0033-295X.115.2.502",
+      "source_type": "theory_and_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/18426301/",
+        "access_level": "indexed_abstract_and_author_paper",
+        "claim_support": "Separates overestimation, overplacement and overprecision; task difficulty can reverse the first two.",
+        "limits": "High confidence or optimistic performance alone does not establish miscalibration.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "soll-klayman-2004",
+      "authors": [
+        "Soll, J. B.",
+        "Klayman, J."
+      ],
+      "year": 2004,
+      "title": "Overconfidence in Interval Estimates",
+      "container_title": "Journal of Experimental Psychology: Learning, Memory, and Cognition",
+      "volume": "30",
+      "issue": "2",
+      "pages": "299–314",
+      "doi": "10.1037/0278-7393.30.2.299",
+      "url": "https://doi.org/10.1037/0278-7393.30.2.299",
+      "source_type": "laboratory_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/14979805/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Stated-confidence intervals undercovered true answers; elicitation format and interval-width variability matter.",
+        "limits": "General-knowledge estimation findings cannot supply a universal interval correction for business forecasts.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "nickerson-1998",
+      "authors": [
+        "Nickerson, R. S."
+      ],
+      "year": 1998,
+      "title": "Confirmation Bias: A Ubiquitous Phenomenon in Many Guises",
+      "container_title": "Review of General Psychology",
+      "volume": "2",
+      "issue": "2",
+      "pages": "175–220",
+      "doi": "10.1037/1089-2680.2.2.175",
+      "url": "https://doi.org/10.1037/1089-2680.2.2.175",
+      "source_type": "narrative_review",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://journals.sagepub.com/doi/10.1037/1089-2680.2.2.175",
+        "access_level": "publisher_indexed_abstract_and_record",
+        "claim_support": "Reviews belief-favoring search and interpretation of evidence in varied tasks.",
+        "limits": "A broad umbrella, not a diagnostic test or a quantified universal prevalence estimate.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "klayman-ha-1987",
+      "authors": [
+        "Klayman, J.",
+        "Ha, Y.-w."
+      ],
+      "year": 1987,
+      "title": "Confirmation, Disconfirmation, and Information in Hypothesis Testing",
+      "container_title": "Psychological Review",
+      "volume": "94",
+      "issue": "2",
+      "pages": "211–228",
+      "doi": "10.1037/0033-295X.94.2.211",
+      "url": "https://doi.org/10.1037/0033-295X.94.2.211",
+      "source_type": "theoretical_analysis",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://doi.org/10.1037/0033-295X.94.2.211",
+        "access_level": "publisher_indexed_abstract",
+        "claim_support": "Positive testing can be informative under realistic conditions and can also produce systematic errors.",
+        "limits": "Testing predicted-positive cases is not sufficient evidence of confirmation bias.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "lord-etal-1984",
+      "authors": [
+        "Lord, C. G.",
+        "Lepper, M. R.",
+        "Preston, E."
+      ],
+      "year": 1984,
+      "title": "Considering the Opposite: A Corrective Strategy for Social Judgment",
+      "container_title": "Journal of Personality and Social Psychology",
+      "volume": "47",
+      "issue": "6",
+      "pages": "1231–1243",
+      "doi": "10.1037/0022-3514.47.6.1231",
+      "url": "https://doi.org/10.1037/0022-3514.47.6.1231",
+      "source_type": "laboratory_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/6527215/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Considering the opposite reduced biased assimilation and hypothesis testing in two social-judgment experiments.",
+        "limits": "Context-specific intervention evidence; does not guarantee lasting transfer to workplace decisions.",
+        "notes": "PubMed prints a legacy double slash after 10.1037; the canonical DOI is normalized here."
+      }
+    },
+    {
+      "id": "buehler-etal-1994",
+      "authors": [
+        "Buehler, R.",
+        "Griffin, D.",
+        "Ross, M."
+      ],
+      "year": 1994,
+      "title": "Exploring the “Planning Fallacy”: Why People Underestimate Their Task Completion Times",
+      "container_title": "Journal of Personality and Social Psychology",
+      "volume": "67",
+      "issue": "3",
+      "pages": "366–381",
+      "doi": "10.1037/0022-3514.67.3.366",
+      "url": "https://doi.org/10.1037/0022-3514.67.3.366",
+      "source_type": "laboratory_and_field_task_studies",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366%2C_1994.pdf",
+        "access_level": "original_paper_abstract_university_hosted",
+        "claim_support": "Optimistic completion forecasts emphasized plans; explicitly connecting relevant past experience to forecasts reduced bias in one study.",
+        "limits": "Academic and everyday tasks do not establish effects for every organizational project.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "buehler-etal-2010",
+      "authors": [
+        "Buehler, R.",
+        "Griffin, D.",
+        "Peetz, J."
+      ],
+      "year": 2010,
+      "title": "The Planning Fallacy: Cognitive, Motivational, and Social Origins",
+      "container_title": "Advances in Experimental Social Psychology",
+      "volume": "43",
+      "issue": null,
+      "pages": "1–62",
+      "doi": "10.1016/S0065-2601(10)43001-4",
+      "url": "https://doi.org/10.1016/S0065-2601(10)43001-4",
+      "source_type": "review_chapter",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://www.sciencedirect.com/science/article/abs/pii/S0065260110430014",
+        "access_level": "publisher_indexed_abstract_and_record",
+        "claim_support": "Reviews optimistic task-completion predictions, definitional complexities, and cognitive, motivational and social accounts.",
+        "limits": "A review chapter, not an independent experimental replication or proof that all overruns are cognitive errors.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "forsyth-burt-2008",
+      "authors": [
+        "Forsyth, D. K.",
+        "Burt, C. D. B."
+      ],
+      "year": 2008,
+      "title": "Allocating Time to Future Tasks: The Effect of Task Segmentation on Planning Fallacy Bias",
+      "container_title": "Memory & Cognition",
+      "volume": "36",
+      "issue": "4",
+      "pages": "791–798",
+      "doi": "10.3758/MC.36.4.791",
+      "url": "https://doi.org/10.3758/MC.36.4.791",
+      "source_type": "laboratory_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pubmed.ncbi.nlm.nih.gov/18604961/",
+        "access_level": "indexed_abstract",
+        "claim_support": "Summed subtask time allocations exceeded single-task allocations in three experiments.",
+        "limits": "Longer estimates are not automatically more accurate; segmentation is not a guaranteed correction.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "kahneman-tversky-1973",
+      "authors": [
+        "Kahneman, D.",
+        "Tversky, A."
+      ],
+      "year": 1973,
+      "title": "On the Psychology of Prediction",
+      "container_title": "Psychological Review",
+      "volume": "80",
+      "issue": "4",
+      "pages": "237–251",
+      "doi": "10.1037/h0034747",
+      "url": "https://doi.org/10.1037/h0034747",
+      "source_type": "theory_and_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://cse.buffalo.edu/~rapaport/Papers/Papers.by.Others/kahneman.tversky.73.pdf",
+        "access_level": "original_paper_excerpt_university_hosted_and_indexed_record",
+        "claim_support": "Representative descriptions shaped predictions with insufficient sensitivity to priors and reliability in experimental tasks.",
+        "limits": "Not evidence that all case-specific information should be ignored or that all real-world priors are known.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "bar-hillel-1980",
+      "authors": [
+        "Bar-Hillel, M."
+      ],
+      "year": 1980,
+      "title": "The Base-Rate Fallacy in Probability Judgments",
+      "container_title": "Acta Psychologica",
+      "volume": "44",
+      "issue": "3",
+      "pages": "211–233",
+      "doi": "10.1016/0001-6918(80)90046-3",
+      "url": "https://doi.org/10.1016/0001-6918(80)90046-3",
+      "source_type": "experimental_and_theoretical_study",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://www.sciencedirect.com/science/article/pii/0001691880900463",
+        "access_level": "publisher_indexed_abstract",
+        "claim_support": "Perceived relevance affects whether participants integrate base rates with case information.",
+        "limits": "Sensitivity to relevance means base-rate neglect is not invariant across problem presentations.",
+        "notes": ""
+      }
+    },
+    {
+      "id": "gigerenzer-hoffrage-1995",
+      "authors": [
+        "Gigerenzer, G.",
+        "Hoffrage, U."
+      ],
+      "year": 1995,
+      "title": "How to Improve Bayesian Reasoning Without Instruction: Frequency Formats",
+      "container_title": "Psychological Review",
+      "volume": "102",
+      "issue": "4",
+      "pages": "684–704",
+      "doi": "10.1037/0033-295X.102.4.684",
+      "url": "https://doi.org/10.1037/0033-295X.102.4.684",
+      "source_type": "theory_and_experiments",
+      "peer_reviewed": true,
+      "verification": {
+        "verified_on": "2026-11-18",
+        "record_url": "https://pure.mpg.de/pubman/item/item_2543495_5/component/file_2562163/GG_How_1995.pdf",
+        "access_level": "original_paper_abstract_author_institution",
+        "claim_support": "Natural-frequency representations improved Bayesian reasoning in the studied inference problems.",
+        "limits": "Not every frequency conversion is equivalent: preserve nested counts and sampling structure; transfer is not guaranteed.",
+        "notes": ""
+      }
+    }
+  ]
+}

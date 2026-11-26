@@ -1,0 +1,29 @@
+{
+  "name": "second-thought-local-qwen3",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "index": "node --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/build-index.ts",
+    "index:lexical": "node --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/build-index.ts --lexical-only",
+    "test": "tsx --test tests/*.test.ts",
+    "evaluate": "node --env-file-if-exists=.env.local ./node_modules/tsx/dist/cli.mjs scripts/evaluate.ts"
+  },
+  "dependencies": {
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "gray-matter": "^4.0.3",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}
